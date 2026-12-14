@@ -28,7 +28,7 @@ def exact_reachable_optimum(instance: Instance, level=0, *, drained_hosts=(),
     path = component.path_to(best) if best is not None else []
     cost = sum(migration_cost(instance, a, b) for a, b in zip(path, path[1:]))
     complete = component.status == "complete"
-    return {
+    result = {
         "status": ("optimal" if best is not None else "infeasible") if complete else "unknown",
         "level": str(component.level), "target": None if best is None else list(best),
         "objective": None if best is None else list(endpoint_objective(instance, best)),
@@ -37,3 +37,16 @@ def exact_reachable_optimum(instance: Instance, level=0, *, drained_hosts=(),
         "drained_hosts": sorted(drains), "complete": complete,
         "scope": "endpoint lexicographic optimum; route cost is feasible, not optimized",
     }
+    result["artifact"] = None
+    if complete:
+        target_instance = instance.with_goal(best) if best is not None else instance
+        certificate = {
+            "schema_version": 1, "instance_sha256": target_instance.fingerprint(),
+            "kind": "reachable_optimum" if best is not None else "reachable_infeasible",
+            "level": str(component.level), "states": result["states"], "drained_hosts": sorted(drains),
+        }
+        if best is not None:
+            certificate.update(path=result["path"], cost=cost, objective=result["objective"])
+        result["artifact"] = {"schema_version": 1, "instance": target_instance.to_dict(),
+                              "certificate": certificate, "result": {"status": result["status"]}}
+    return result

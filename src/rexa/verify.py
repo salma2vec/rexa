@@ -49,6 +49,8 @@ _FIELDS = {
     "minimum_headroom": {"level", "path", "cost", "lower_component"},
     "headroom_unreachable": {"states"},
     "component_cut": {"level", "states", "target", "match_bound"},
+    "reachable_optimum": {"level", "states", "path", "cost", "objective", "drained_hosts"},
+    "reachable_infeasible": {"level", "states", "drained_hosts"},
 }
 
 
@@ -197,11 +199,11 @@ class _Checker:
         self.cost = total
 
     def _closed(self, states: list[State], level: Fraction | None,
-                *, strict: bool = False) -> None:
+                *, strict: bool = False, exclude_goal: bool = True) -> None:
         members = set(states)
         if self.instance.start not in members:
             raise _Rejected("component must contain the declared start")
-        if self.instance.goal in members:
+        if exclude_goal and self.instance.goal in members:
             raise _Rejected("component must exclude the declared goal")
         for state in states:
             self.checked_states += 1
@@ -268,7 +270,32 @@ class _Checker:
         if total_entries > self.max_states:
             raise _Rejected("certificate exceeds the max_states verification budget")
 
-        if kind == "path":
+        if kind in ("reachable_optimum", "reachable_infeasible"):
+            drains = certificate["drained_hosts"]
+            if (type(drains) is not list or any(type(h) is not int or not
+                    0 <= h < len(instance.hosts) for h in drains) or len(set(drains)) != len(drains)):
+                raise _Rejected("drained_hosts must be distinct valid host indices")
+            states = self._states(certificate["states"], "states", unique=True)
+            self._closed(states, self.level, exclude_goal=False)
+            eligible = [s for s in states if not set(s).intersection(drains)]
+            if kind == "reachable_infeasible":
+                if eligible:
+                    raise _Rejected("a claimed drained-host infeasibility includes an eligible endpoint")
+            else:
+                path = self._states(certificate["path"], "path", unique=False)
+                self._path(path, certificate["cost"], self.level)
+                if self.instance.goal not in eligible:
+                    raise _Rejected("chosen endpoint is absent or violates drained-host constraints")
+                objective = certificate["objective"]
+                if (type(objective) is not list or len(objective) != 2 or
+                        any(type(v) is not int or v < 0 for v in objective)):
+                    raise _Rejected("objective must contain two nonnegative integers")
+                def score(s):
+                    return (len(set(s)), sum(w.move_cost for i, w in enumerate(instance.workloads)
+                                            if s[i] != instance.start[i]))
+                if tuple(objective) != score(instance.goal) or tuple(objective) != min(map(score, eligible)):
+                    raise _Rejected("claimed endpoint objective is not the exact closed-set minimum")
+        elif kind == "path":
             path = self._states(certificate["path"], "path", unique=False)
             self._path(path, certificate["cost"], self.level)
         elif kind == "minimum_headroom":

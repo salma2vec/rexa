@@ -3,6 +3,9 @@ import pytest
 from rexa.component import reachable_component
 from rexa.model import load_instance, transition_level
 from rexa.exact import exact_reachable_optimum
+from rexa.model import Instance
+from rexa.verify import verify
+from copy import deepcopy
 
 EXAMPLES = Path(__file__).parents[1] / "examples"
 
@@ -52,3 +55,30 @@ def test_optimal_endpoint_is_different_from_cheapest_route_goal():
     assert result["objective"] == [1, 1]
     assert result["target"] in [[0, 0], [1, 1]]
     assert result["path"][-1] != list(instance.goal)
+
+
+@pytest.mark.parametrize("level,drains", [(2, ()), (0, (0,)), (2, (0,))])
+def test_independent_optimum_and_infeasibility_proofs(level, drains):
+    instance = load_instance(EXAMPLES / "fragmented_swap.json")
+    artifact = exact_reachable_optimum(instance, level, drained_hosts=drains)["artifact"]
+    target = Instance.from_dict(artifact["instance"])
+    cert = artifact["certificate"]
+    assert verify(target, cert).valid
+    entries = len(cert["states"]) + len(cert.get("path", []))
+    assert not verify(target, cert, max_states=entries - 1).valid
+    tampered = deepcopy(cert)
+    tampered["states"].append([999, 999])
+    assert not verify(target, tampered).valid
+
+
+def test_optimum_proof_rejects_better_omitted_neighbors_and_forged_objective():
+    instance = load_instance(EXAMPLES / "fragmented_swap.json")
+    artifact = exact_reachable_optimum(instance, 2)["artifact"]
+    target = Instance.from_dict(artifact["instance"])
+    cert = artifact["certificate"]
+    for field, value in [("objective", [0, 0]), ("objective", [True, 1]),
+                         ("states", [list(instance.start)]), ("drained_hosts", [False])]:
+        tampered = deepcopy(cert)
+        tampered[field] = value
+        assert not verify(target, tampered).valid
+    assert exact_reachable_optimum(instance, 2, max_states=1)["artifact"] is None
