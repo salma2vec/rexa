@@ -120,10 +120,13 @@ def _checked_artifact(payload, *, expected=None, max_states=200000):
             "message": message, "instance_sha256": instance.fingerprint(),
             "expected_instance_sha256": expected.fingerprint(),
         })
-    checked = verify(instance, certificate, max_states=max_states)
-    report = checked.to_dict()
-    if not checked.valid:
-        raise CertificateError(checked.message, report)
+    if isinstance(certificate, dict) and str(certificate.get("kind", "")).startswith("factored_"):
+        from .compose_verify import verify_composition
+        report = verify_composition(instance, certificate, max_states=max_states)
+    else:
+        report = verify(instance, certificate, max_states=max_states).to_dict()
+    if not report["valid"]:
+        raise CertificateError(report["message"], report)
     return instance, certificate, report
 
 
@@ -245,6 +248,16 @@ def build_parser():
     command.add_argument("--max-states", type=_positive, default=200000)
     _add_output(command)
 
+    command = sub.add_parser("compose", help="solve and independently verify resource factors")
+    command.add_argument("mode", choices=("plan", "headroom", "optimize"))
+    command.add_argument("instance")
+    command.add_argument("--level", type=parse_level, default=parse_level(0))
+    command.add_argument("--drain", action="append", default=[], metavar="HOST_ID")
+    command.add_argument("--html", help="write a resource-factor inspector; no global graph enumeration")
+    command.add_argument("--verify-max-states", type=_positive, default=200000)
+    _add_budget(command)
+    _add_output(command)
+
     command = sub.add_parser("topology", help="enumerate the rational H0 capacity filtration")
     command.add_argument("instance")
     _add_budget(command, states=2000, positive=False)
@@ -335,6 +348,58 @@ def _verify_command(args):
     report = {**report, "instance_sha256": instance.fingerprint()}
     _deliver(report, args.output, report)
     return 0
+
+
+def _compose_command(args):
+    from .compose import factored_plan, factored_headroom, factored_optimum
+    from .compose_verify import verify_composition
+    instance = _read_instance(args.instance)
+    hosts = {h.id: i for i, h in enumerate(instance.hosts)}
+    if len(set(args.drain)) != len(args.drain) or any(h not in hosts for h in args.drain):
+        raise InputError("--drain must name distinct declared host IDs")
+    if args.mode != "optimize" and args.drain:
+        raise InputError("--drain is only supported for compose optimize")
+    if args.mode == "headroom" and args.level != 0:
+        raise InputError("compose headroom searches the scalar family; it does not take a fixed --level")
+    kwargs = dict(max_states=args.max_states, timeout_seconds=args.timeout_seconds)
+    drains = sorted(hosts[h] for h in args.drain)
+    result = (factored_plan(instance, args.level, **kwargs) if args.mode == "plan" else
+              factored_headroom(instance, **kwargs) if args.mode == "headroom" else
+              factored_optimum(instance, args.level, drained_hosts=drains, **kwargs))
+    status, certificate = result.get("status"), result.get("certificate")
+    target = Instance.from_dict(result["instance"]) if "instance" in result else instance
+    if target.fingerprint() != instance.with_goal(target.goal).fingerprint():
+        raise CertificateError("composition changed the input model or start")
+    if args.mode != "optimize" and target.goal != instance.goal:
+        raise CertificateError("composition changed the fixed goal")
+    expected = {"plan": {"found": "factored_path", "unreachable": "factored_obstruction"},
+                "headroom": {"found": "factored_minimum", "unreachable": "factored_headroom_obstruction"},
+                "optimize": {"optimal": "factored_optimum", "infeasible": "factored_infeasible"}}[args.mode]
+    report = None
+    if status == "unknown":
+        if certificate is not None:
+            raise CertificateError("unknown composition cannot carry a conclusive certificate")
+    else:
+        if not isinstance(certificate, dict) or certificate.get("kind") != expected.get(status):
+            raise CertificateError("composition status and proof kind disagree")
+        report = verify_composition(target, certificate, max_states=args.verify_max_states)
+        if not report["valid"]:
+            raise CertificateError(report["message"], report)
+        if args.mode != "headroom" and parse_level(certificate["level"]) != args.level:
+            raise CertificateError("composition proof level differs from the query")
+        if args.mode == "optimize" and certificate["drained_hosts"] != drains:
+            raise CertificateError("composition proof drain constraint differs from the query")
+    metadata = {"status": status, "mode": args.mode, "verification": report,
+                "objective": certificate.get("objective") if certificate else None,
+                "reason": result.get("reason"), "scope": "resource factors; no global graph enumeration"}
+    artifact = {"schema_version": 1, "instance": target.to_dict(), "certificate": certificate, "result": metadata}
+    if args.html:
+        if certificate is None:
+            raise InputError("a factor inspector requires a verified conclusive certificate")
+        from .factor_viewer import write_factor_viewer
+        write_factor_viewer(target, certificate, report, args.html)
+    _deliver(artifact, args.output, metadata)
+    return 3 if status == "unknown" else 0
 
 
 def _topology_command(args):
@@ -467,7 +532,8 @@ def main(argv=None):
         if args.command in {"plan", "headroom"}:
             return _search_command(args)
         return {"verify": _verify_command, "topology": _topology_command,
-                "optimize": _optimize_command, "bench": _bench_command}[args.command](args)
+                "optimize": _optimize_command, "bench": _bench_command,
+                "compose": _compose_command}[args.command](args)
     except CertificateError as error:
         _print_json({**error.result, "valid": False, "status": "rejected"})
         return 1
