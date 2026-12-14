@@ -73,14 +73,20 @@ def verify_composition(instance, certificate, *, max_states=200000):
         if certificate["instance_sha256"] != instance.fingerprint():
             raise ValueError("composition instance fingerprint differs")
         kind = certificate["kind"]
-        if kind not in ("factored_path", "factored_obstruction"):
+        expected_kind = {"factored_path": "path", "factored_obstruction": "closed_component",
+                         "factored_minimum": "minimum_headroom",
+                         "factored_headroom_obstruction": "headroom_unreachable"}
+        if kind not in expected_kind:
             raise ValueError("unsupported composition kind")
-        level = parse_level(certificate["level"])
+        infinite = kind == "factored_headroom_obstruction"
+        if infinite and certificate["level"] is not None:
+            raise ValueError("headroom obstruction cannot claim a finite threshold")
+        level = None if infinite else parse_level(certificate["level"])
         locals_ = checked_partition(instance, certificate["factors"])
-        count, costs, obstructions = 0, 0, 0
+        count, costs, obstructions, thresholds = 0, 0, 0, []
         for local, entry in zip(locals_, certificate["factors"]):
             proof = entry["certificate"]
-            if proof is None and kind == "factored_obstruction":
+            if proof is None and kind in ("factored_obstruction", "factored_headroom_obstruction"):
                 continue
             if type(proof) is not dict:
                 raise ValueError("missing local proof")
@@ -90,17 +96,25 @@ def verify_composition(instance, certificate, *, max_states=200000):
             count += sum(len(proof[key]) for key in fields if key in proof)
             if count > max_states:
                 raise ValueError("aggregate proof exceeds max_states")
-            expected = "path" if kind == "factored_path" else "closed_component"
-            if proof.get("kind") != expected or parse_level(proof.get("level")) != level:
+            expected = expected_kind[kind]
+            if proof.get("kind") != expected:
                 raise ValueError("local proof kind or level differs")
+            if not infinite:
+                local_level = parse_level(proof.get("level"))
+                if kind == "factored_minimum":
+                    thresholds.append(local_level)
+                elif local_level != level:
+                    raise ValueError("local proof level differs")
             report = verify(local, proof, max_states=max_states)
             if not report.valid:
                 raise ValueError("local proof rejected: " + report.message)
             costs += report.cost or 0
-            obstructions += expected == "closed_component"
-        if kind == "factored_obstruction" and not obstructions:
+            obstructions += expected in ("closed_component", "headroom_unreachable")
+        if kind in ("factored_obstruction", "factored_headroom_obstruction") and not obstructions:
             raise ValueError("no local obstruction was supplied")
-        return {"valid": True, "kind": kind, "level": str(level),
-                "checked_states": count, "cost": costs if kind == "factored_path" else None}
+        if kind == "factored_minimum" and max(thresholds) != level:
+            raise ValueError("global threshold differs from the maximum verified local minimum")
+        return {"valid": True, "kind": kind, "level": None if level is None else str(level),
+                "checked_states": count, "cost": None if obstructions else costs}
     except (ValueError, TypeError, KeyError, IndexError, AttributeError, OverflowError) as error:
         return {"valid": False, "message": str(error)}

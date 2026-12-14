@@ -1,7 +1,7 @@
 from dataclasses import replace
 from rexa.factor import factorize, factor_report
 from rexa.model import Host, Workload, Instance, Pool
-from rexa.compose import factored_plan
+from rexa.compose import factored_plan, factored_headroom
 from rexa.compose_verify import verify_composition
 from copy import deepcopy
 
@@ -61,3 +61,25 @@ def test_composition_rejects_omissions_and_modified_local_constraints():
                    lambda c: c.update(level="1")]:
         changed = deepcopy(cert); mutate(changed)
         assert not verify_composition(instance, changed)["valid"]
+
+
+def test_composed_threshold_is_maximum_not_sum_and_is_exact():
+    instance = swaps(3)
+    instance = replace(instance, hosts=tuple(replace(h, headroom=(3,)) if i < 2 else h
+                                            for i, h in enumerate(instance.hosts)))
+    result = factored_headroom(instance)
+    assert result["level"] == "2"
+    assert [e["certificate"]["level"] for e in result["certificate"]["factors"]] == ["2/3", "2", "2"]
+    assert verify_composition(instance, result["certificate"])["valid"]
+    bad = deepcopy(result["certificate"]); bad["level"] = "14/3"
+    assert not verify_composition(instance, bad)["valid"]
+
+
+def test_one_rigid_factor_blocks_every_headroom_level():
+    instance = swaps(2)
+    instance = replace(instance, hosts=tuple(replace(h, headroom=(0,)) if i < 2 else h
+                                            for i, h in enumerate(instance.hosts)))
+    result = factored_headroom(instance)
+    assert result["status"] == "unreachable" and result["level"] is None
+    assert verify_composition(instance, result["certificate"])["valid"]
+    assert factored_headroom(swaps(3), max_states=1)["status"] == "unknown"
