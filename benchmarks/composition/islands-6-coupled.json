@@ -1,0 +1,410 @@
+{
+  "instance": {
+    "schema_version": 1,
+    "name": "islands-6-coupled",
+    "resources": [
+      "memory"
+    ],
+    "hosts": [
+      {
+        "id": "h0",
+        "capacity": [
+          6
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h1",
+        "capacity": [
+          6
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h2",
+        "capacity": [
+          8
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h3",
+        "capacity": [
+          8
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h4",
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h5",
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h6",
+        "capacity": [
+          12
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h7",
+        "capacity": [
+          12
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h8",
+        "capacity": [
+          6
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h9",
+        "capacity": [
+          6
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h10",
+        "capacity": [
+          8
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h11",
+        "capacity": [
+          8
+        ],
+        "headroom": [
+          1
+        ]
+      }
+    ],
+    "workloads": [
+      {
+        "id": "w0",
+        "demand": [
+          4
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 1,
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w1",
+        "demand": [
+          4
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 2,
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w2",
+        "demand": [
+          5
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 3,
+        "allowed_hosts": [
+          "h2",
+          "h3"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w3",
+        "demand": [
+          5
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 1,
+        "allowed_hosts": [
+          "h2",
+          "h3"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w4",
+        "demand": [
+          6
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 2,
+        "allowed_hosts": [
+          "h4",
+          "h5"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w5",
+        "demand": [
+          6
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 3,
+        "allowed_hosts": [
+          "h4",
+          "h5"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w6",
+        "demand": [
+          7
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 1,
+        "allowed_hosts": [
+          "h6",
+          "h7"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w7",
+        "demand": [
+          7
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 2,
+        "allowed_hosts": [
+          "h6",
+          "h7"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w8",
+        "demand": [
+          4
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 3,
+        "allowed_hosts": [
+          "h8",
+          "h9"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w9",
+        "demand": [
+          4
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 1,
+        "allowed_hosts": [
+          "h8",
+          "h9"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w10",
+        "demand": [
+          5
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 2,
+        "allowed_hosts": [
+          "h10",
+          "h11"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w11",
+        "demand": [
+          5
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 3,
+        "allowed_hosts": [
+          "h10",
+          "h11"
+        ],
+        "anti_affinity": null
+      }
+    ],
+    "pools": [
+      {
+        "id": "coupling-control",
+        "hosts": [
+          "h0",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "h7",
+          "h8",
+          "h9",
+          "h10",
+          "h11"
+        ],
+        "capacity": [
+          1000
+        ],
+        "headroom": [
+          0
+        ]
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h2",
+        "h3"
+      ],
+      [
+        "h4",
+        "h5"
+      ],
+      [
+        "h6",
+        "h7"
+      ],
+      [
+        "h8",
+        "h9"
+      ],
+      [
+        "h10",
+        "h11"
+      ]
+    ],
+    "start": {
+      "w0": "h0",
+      "w1": "h1",
+      "w2": "h2",
+      "w3": "h3",
+      "w4": "h4",
+      "w5": "h5",
+      "w6": "h6",
+      "w7": "h7",
+      "w8": "h8",
+      "w9": "h9",
+      "w10": "h10",
+      "w11": "h11"
+    },
+    "goal": {
+      "w0": "h1",
+      "w1": "h0",
+      "w2": "h3",
+      "w3": "h2",
+      "w4": "h5",
+      "w5": "h4",
+      "w6": "h7",
+      "w7": "h6",
+      "w8": "h9",
+      "w9": "h8",
+      "w10": "h11",
+      "w11": "h10"
+    }
+  },
+  "row": {
+    "case": "islands-6-coupled",
+    "factor_count": 1,
+    "candidate_states_product": 4096,
+    "candidate_states_sum": 4096,
+    "factor_candidate_states": [
+      4096
+    ],
+    "scope": "candidate placements before feasibility; these are not reachable-state counts",
+    "state_budget": 128,
+    "flat_status": "unknown",
+    "flat_discovered": 128,
+    "factored_status": "unknown",
+    "factored_enumerated": null,
+    "objective": null,
+    "headroom_status": "unknown",
+    "threshold": null,
+    "verified": null,
+    "headroom_verified": null
+  },
+  "optimum": {
+    "status": "unknown",
+    "certificate": null,
+    "reason": "local component is incomplete"
+  },
+  "headroom": {
+    "status": "unknown",
+    "certificate": null,
+    "reason": "state budget reached; minimum headroom is unresolved"
+  }
+}

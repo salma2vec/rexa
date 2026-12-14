@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case": "islands-1-independent",
+      "factor_count": 1,
+      "candidate_states_product": 4,
+      "candidate_states_sum": 4,
+      "factor_candidate_states": [
+        4
+      ],
+      "scope": "candidate placements before feasibility; these are not reachable-state counts",
+      "state_budget": 128,
+      "flat_status": "optimal",
+      "flat_discovered": 4,
+      "factored_status": "optimal",
+      "factored_enumerated": 4,
+      "objective": [
+        1,
+        1
+      ],
+      "headroom_status": "found",
+      "threshold": "2",
+      "verified": {
+        "valid": true,
+        "kind": "factored_optimum",
+        "level": "2",
+        "checked_states": 6,
+        "cost": 1
+      },
+      "headroom_verified": {
+        "valid": true,
+        "kind": "factored_minimum",
+        "level": "2",
+        "checked_states": 4,
+        "cost": 3
+      }
+    },
+    {
+      "case": "islands-2-independent",
+      "factor_count": 2,
+      "candidate_states_product": 16,
+      "candidate_states_sum": 8,
+      "factor_candidate_states": [
+        4,
+        4
+      ],
+      "scope": "candidate placements before feasibility; these are not reachable-state counts",
+      "state_budget": 128,
+      "flat_status": "optimal",
+      "flat_discovered": 16,
+      "factored_status": "optimal",
+      "factored_enumerated": 8,
+      "objective": [
+        2,
+        2
+      ],
+      "headroom_status": "found",
+      "threshold": "2",
+      "verified": {
+        "valid": true,
+        "kind": "factored_optimum",
+        "level": "2",
+        "checked_states": 12,
+        "cost": 2
+      },
+      "headroom_verified": {
+        "valid": true,
+        "kind": "factored_minimum",
+        "level": "2",
+        "checked_states": 8,
+        "cost": 7
+      }
+    },
+    {
+      "case": "islands-3-independent",
+      "factor_count": 3,
+      "candidate_states_product": 64,
+      "candidate_states_sum": 12,
+      "factor_candidate_states": [
+        4,
+        4,
+        4
+      ],
+      "scope": "candidate placements before feasibility; these are not reachable-state counts",
+      "state_budget": 128,
+      "flat_status": "optimal",
+      "flat_discovered": 64,
+      "factored_status": "optimal",
+      "factored_enumerated": 12,
+      "objective": [
+        3,
+        4
+      ],
+      "headroom_status": "found",
+      "threshold": "2",
+      "verified": {
+        "valid": true,
+        "kind": "factored_optimum",
+        "level": "2",
+        "checked_states": 18,
+        "cost": 4
+      },
+      "headroom_verified": {
+        "valid": true,
+        "kind": "factored_minimum",
+        "level": "2",
+        "checked_states": 12,
+        "cost": 12
+      }
+    },
+    {
+      "case": "islands-6-independent",
+      "factor_count": 6,
+      "candidate_states_product": 4096,
+      "candidate_states_sum": 24,
+      "factor_candidate_states": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "scope": "candidate placements before feasibility; these are not reachable-state counts",
+      "state_budget": 128,
+      "flat_status": "unknown",
+      "flat_discovered": 128,
+      "factored_status": "optimal",
+      "factored_enumerated": 24,
+      "objective": [
+        6,
+        8
+      ],
+      "headroom_status": "found",
+      "threshold": "2",
+      "verified": {
+        "valid": true,
+        "kind": "factored_optimum",
+        "level": "2",
+        "checked_states": 36,
+        "cost": 8
+      },
+      "headroom_verified": {
+        "valid": true,
+        "kind": "factored_minimum",
+        "level": "2",
+        "checked_states": 24,
+        "cost": 24
+      }
+    },
+    {
+      "case": "islands-10-independent",
+      "factor_count": 10,
+      "candidate_states_product": 1048576,
+      "candidate_states_sum": 40,
+      "factor_candidate_states": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "scope": "candidate placements before feasibility; these are not reachable-state counts",
+      "state_budget": 128,
+      "flat_status": "unknown",
+      "flat_discovered": 128,
+      "factored_status": "optimal",
+      "factored_enumerated": 40,
+      "objective": [
+        10,
+        13
+      ],
+      "headroom_status": "found",
+      "threshold": "2",
+      "verified": {
+        "valid": true,
+        "kind": "factored_optimum",
+        "level": "2",
+        "checked_states": 60,
+        "cost": 13
+      },
+      "headroom_verified": {
+        "valid": true,
+        "kind": "factored_minimum",
+        "level": "2",
+        "checked_states": 40,
+        "cost": 39
+      }
+    },
+    {
+      "case": "islands-12-independent",
+      "factor_count": 12,
+      "candidate_states_product": 16777216,
+      "candidate_states_sum": 48,
+      "factor_candidate_states": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "scope": "candidate placements before feasibility; these are not reachable-state counts",
+      "state_budget": 128,
+      "flat_status": "unknown",
+      "flat_discovered": 128,
+      "factored_status": "optimal",
+      "factored_enumerated": 48,
+      "objective": [
+        12,
+        16
+      ],
+      "headroom_status": "found",
+      "threshold": "2",
+      "verified": {
+        "valid": true,
+        "kind": "factored_optimum",
+        "level": "2",
+        "checked_states": 72,
+        "cost": 16
+      },
+      "headroom_verified": {
+        "valid": true,
+        "kind": "factored_minimum",
+        "level": "2",
+        "checked_states": 48,
+        "cost": 48
+      }
+    },
+    {
+      "case": "islands-2-coupled",
+      "factor_count": 1,
+      "candidate_states_product": 16,
+      "candidate_states_sum": 16,
+      "factor_candidate_states": [
+        16
+      ],
+      "scope": "candidate placements before feasibility; these are not reachable-state counts",
+      "state_budget": 128,
+      "flat_status": "optimal",
+      "flat_discovered": 16,
+      "factored_status": "optimal",
+      "factored_enumerated": 16,
+      "objective": [
+        2,
+        2
+      ],
+      "headroom_status": "found",
+      "threshold": "2",
+      "verified": {
+        "valid": true,
+        "kind": "factored_optimum",
+        "level": "2",
+        "checked_states": 19,
+        "cost": 2
+      },
+      "headroom_verified": {
+        "valid": true,
+        "kind": "factored_minimum",
+        "level": "2",
+        "checked_states": 6,
+        "cost": 7
+      }
+    },
+    {
+      "case": "islands-6-coupled",
+      "factor_count": 1,
+      "candidate_states_product": 4096,
+      "candidate_states_sum": 4096,
+      "factor_candidate_states": [
+        4096
+      ],
+      "scope": "candidate placements before feasibility; these are not reachable-state counts",
+      "state_budget": 128,
+      "flat_status": "unknown",
+      "flat_discovered": 128,
+      "factored_status": "unknown",
+      "factored_enumerated": null,
+      "objective": null,
+      "headroom_status": "unknown",
+      "threshold": null,
+      "verified": null,
+      "headroom_verified": null
+    },
+    {
+      "case": "islands-12-coupled",
+      "factor_count": 1,
+      "candidate_states_product": 16777216,
+      "candidate_states_sum": 16777216,
+      "factor_candidate_states": [
+        16777216
+      ],
+      "scope": "candidate placements before feasibility; these are not reachable-state counts",
+      "state_budget": 128,
+      "flat_status": "unknown",
+      "flat_discovered": 128,
+      "factored_status": "unknown",
+      "factored_enumerated": null,
+      "objective": null,
+      "headroom_status": "unknown",
+      "threshold": null,
+      "verified": null,
+      "headroom_verified": null
+    }
+  ],
+  "scope": "synthetic independent resource islands and conservative shared-pool controls; no cloud trace or runtime speed claim"
+}

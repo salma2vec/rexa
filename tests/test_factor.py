@@ -3,6 +3,7 @@ from rexa.factor import factorize, factor_report
 from rexa.model import Host, Workload, Instance, Pool
 from rexa.compose import factored_plan, factored_headroom, factored_optimum
 from rexa.exact import exact_reachable_optimum
+from rexa.composition_benchmark import independent_islands, run_panel
 from rexa.compose_verify import verify_composition
 from copy import deepcopy
 
@@ -106,3 +107,15 @@ def test_factored_drain_infeasibility_and_query_binding():
     bad = deepcopy(result["certificate"]); bad["drained_hosts"] = [2]
     assert not verify_composition(instance, bad)["valid"]
     assert factored_optimum(instance, 2, max_states=4)["status"] == "unknown"
+
+
+def test_retained_panel_includes_scaling_benefit_and_coupling_failure(tmp_path):
+    rows = run_panel(tmp_path)["cases"]
+    assert len(rows) == 9
+    independent = next(r for r in rows if r["case"] == "islands-12-independent")
+    assert independent["candidate_states_product"] == 4**12
+    assert independent["flat_status"] == "unknown"
+    assert independent["factored_status"] == "optimal" and independent["factored_enumerated"] == 48
+    coupled = next(r for r in rows if r["case"] == "islands-12-coupled")
+    assert coupled["factor_count"] == 1 and coupled["factored_status"] == "unknown"
+    assert (tmp_path / "summary.json").is_file()

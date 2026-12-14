@@ -1,0 +1,921 @@
+{
+  "instance": {
+    "schema_version": 1,
+    "name": "islands-2-coupled",
+    "resources": [
+      "memory"
+    ],
+    "hosts": [
+      {
+        "id": "h0",
+        "capacity": [
+          6
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h1",
+        "capacity": [
+          6
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h2",
+        "capacity": [
+          8
+        ],
+        "headroom": [
+          1
+        ]
+      },
+      {
+        "id": "h3",
+        "capacity": [
+          8
+        ],
+        "headroom": [
+          1
+        ]
+      }
+    ],
+    "workloads": [
+      {
+        "id": "w0",
+        "demand": [
+          4
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 1,
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w1",
+        "demand": [
+          4
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 2,
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w2",
+        "demand": [
+          5
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 3,
+        "allowed_hosts": [
+          "h2",
+          "h3"
+        ],
+        "anti_affinity": null
+      },
+      {
+        "id": "w3",
+        "demand": [
+          5
+        ],
+        "copy_overhead": [
+          0
+        ],
+        "move_cost": 1,
+        "allowed_hosts": [
+          "h2",
+          "h3"
+        ],
+        "anti_affinity": null
+      }
+    ],
+    "pools": [
+      {
+        "id": "coupling-control",
+        "hosts": [
+          "h0",
+          "h1",
+          "h2",
+          "h3"
+        ],
+        "capacity": [
+          1000
+        ],
+        "headroom": [
+          0
+        ]
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h2",
+        "h3"
+      ]
+    ],
+    "start": {
+      "w0": "h0",
+      "w1": "h1",
+      "w2": "h2",
+      "w3": "h3"
+    },
+    "goal": {
+      "w0": "h1",
+      "w1": "h0",
+      "w2": "h3",
+      "w3": "h2"
+    }
+  },
+  "row": {
+    "case": "islands-2-coupled",
+    "factor_count": 1,
+    "candidate_states_product": 16,
+    "candidate_states_sum": 16,
+    "factor_candidate_states": [
+      16
+    ],
+    "scope": "candidate placements before feasibility; these are not reachable-state counts",
+    "state_budget": 128,
+    "flat_status": "optimal",
+    "flat_discovered": 16,
+    "factored_status": "optimal",
+    "factored_enumerated": 16,
+    "objective": [
+      2,
+      2
+    ],
+    "headroom_status": "found",
+    "threshold": "2",
+    "verified": {
+      "valid": true,
+      "kind": "factored_optimum",
+      "level": "2",
+      "checked_states": 19,
+      "cost": 2
+    },
+    "headroom_verified": {
+      "valid": true,
+      "kind": "factored_minimum",
+      "level": "2",
+      "checked_states": 6,
+      "cost": 7
+    }
+  },
+  "optimum": {
+    "status": "optimal",
+    "certificate": {
+      "schema_version": 1,
+      "kind": "factored_optimum",
+      "instance_sha256": "bc95b5c4c86b56fb1e3a7f95874049a7353a6d424b83e5bd5b8741f46021154f",
+      "level": "2",
+      "factors": [
+        {
+          "workloads": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "hosts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pools": [
+            0
+          ],
+          "instance": {
+            "schema_version": 1,
+            "name": "factor-0",
+            "resources": [
+              "memory"
+            ],
+            "hosts": [
+              {
+                "id": "h0",
+                "capacity": [
+                  6
+                ],
+                "headroom": [
+                  1
+                ]
+              },
+              {
+                "id": "h1",
+                "capacity": [
+                  6
+                ],
+                "headroom": [
+                  1
+                ]
+              },
+              {
+                "id": "h2",
+                "capacity": [
+                  8
+                ],
+                "headroom": [
+                  1
+                ]
+              },
+              {
+                "id": "h3",
+                "capacity": [
+                  8
+                ],
+                "headroom": [
+                  1
+                ]
+              }
+            ],
+            "workloads": [
+              {
+                "id": "w0",
+                "demand": [
+                  4
+                ],
+                "copy_overhead": [
+                  0
+                ],
+                "move_cost": 1,
+                "allowed_hosts": [
+                  "h0",
+                  "h1"
+                ],
+                "anti_affinity": null
+              },
+              {
+                "id": "w1",
+                "demand": [
+                  4
+                ],
+                "copy_overhead": [
+                  0
+                ],
+                "move_cost": 2,
+                "allowed_hosts": [
+                  "h0",
+                  "h1"
+                ],
+                "anti_affinity": null
+              },
+              {
+                "id": "w2",
+                "demand": [
+                  5
+                ],
+                "copy_overhead": [
+                  0
+                ],
+                "move_cost": 3,
+                "allowed_hosts": [
+                  "h2",
+                  "h3"
+                ],
+                "anti_affinity": null
+              },
+              {
+                "id": "w3",
+                "demand": [
+                  5
+                ],
+                "copy_overhead": [
+                  0
+                ],
+                "move_cost": 1,
+                "allowed_hosts": [
+                  "h2",
+                  "h3"
+                ],
+                "anti_affinity": null
+              }
+            ],
+            "pools": [
+              {
+                "id": "coupling-control",
+                "hosts": [
+                  "h0",
+                  "h1",
+                  "h2",
+                  "h3"
+                ],
+                "capacity": [
+                  1000
+                ],
+                "headroom": [
+                  0
+                ]
+              }
+            ],
+            "links": [
+              [
+                "h0",
+                "h1"
+              ],
+              [
+                "h2",
+                "h3"
+              ]
+            ],
+            "start": {
+              "w0": "h0",
+              "w1": "h1",
+              "w2": "h2",
+              "w3": "h3"
+            },
+            "goal": {
+              "w0": "h1",
+              "w1": "h1",
+              "w2": "h2",
+              "w3": "h2"
+            }
+          },
+          "certificate": {
+            "schema_version": 1,
+            "instance_sha256": "7233a53aad5fa29e6bc1f22e36827e96b1565dc250baf4e34a388971299b41cf",
+            "kind": "reachable_optimum",
+            "level": "2",
+            "states": [
+              [
+                0,
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                2,
+                3
+              ],
+              [
+                0,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                0,
+                3,
+                3
+              ],
+              [
+                0,
+                1,
+                2,
+                2
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                0,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                1,
+                3,
+                3
+              ],
+              [
+                1,
+                0,
+                2,
+                2
+              ],
+              [
+                1,
+                0,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                3,
+                2
+              ],
+              [
+                1,
+                0,
+                3,
+                3
+              ],
+              [
+                1,
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                1,
+                3,
+                2
+              ],
+              [
+                1,
+                1,
+                3,
+                3
+              ]
+            ],
+            "drained_hosts": [],
+            "path": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                1,
+                2,
+                2
+              ]
+            ],
+            "cost": 2,
+            "objective": [
+              2,
+              2
+            ]
+          }
+        }
+      ],
+      "objective": [
+        2,
+        2
+      ],
+      "drained_hosts": []
+    },
+    "instance": {
+      "schema_version": 1,
+      "name": "islands-2-coupled",
+      "resources": [
+        "memory"
+      ],
+      "hosts": [
+        {
+          "id": "h0",
+          "capacity": [
+            6
+          ],
+          "headroom": [
+            1
+          ]
+        },
+        {
+          "id": "h1",
+          "capacity": [
+            6
+          ],
+          "headroom": [
+            1
+          ]
+        },
+        {
+          "id": "h2",
+          "capacity": [
+            8
+          ],
+          "headroom": [
+            1
+          ]
+        },
+        {
+          "id": "h3",
+          "capacity": [
+            8
+          ],
+          "headroom": [
+            1
+          ]
+        }
+      ],
+      "workloads": [
+        {
+          "id": "w0",
+          "demand": [
+            4
+          ],
+          "copy_overhead": [
+            0
+          ],
+          "move_cost": 1,
+          "allowed_hosts": [
+            "h0",
+            "h1"
+          ],
+          "anti_affinity": null
+        },
+        {
+          "id": "w1",
+          "demand": [
+            4
+          ],
+          "copy_overhead": [
+            0
+          ],
+          "move_cost": 2,
+          "allowed_hosts": [
+            "h0",
+            "h1"
+          ],
+          "anti_affinity": null
+        },
+        {
+          "id": "w2",
+          "demand": [
+            5
+          ],
+          "copy_overhead": [
+            0
+          ],
+          "move_cost": 3,
+          "allowed_hosts": [
+            "h2",
+            "h3"
+          ],
+          "anti_affinity": null
+        },
+        {
+          "id": "w3",
+          "demand": [
+            5
+          ],
+          "copy_overhead": [
+            0
+          ],
+          "move_cost": 1,
+          "allowed_hosts": [
+            "h2",
+            "h3"
+          ],
+          "anti_affinity": null
+        }
+      ],
+      "pools": [
+        {
+          "id": "coupling-control",
+          "hosts": [
+            "h0",
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "capacity": [
+            1000
+          ],
+          "headroom": [
+            0
+          ]
+        }
+      ],
+      "links": [
+        [
+          "h0",
+          "h1"
+        ],
+        [
+          "h2",
+          "h3"
+        ]
+      ],
+      "start": {
+        "w0": "h0",
+        "w1": "h1",
+        "w2": "h2",
+        "w3": "h3"
+      },
+      "goal": {
+        "w0": "h1",
+        "w1": "h1",
+        "w2": "h2",
+        "w3": "h2"
+      }
+    },
+    "objective": [
+      2,
+      2
+    ],
+    "path": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        1,
+        2,
+        2
+      ]
+    ],
+    "factor_count": 1,
+    "enumerated_states": 16,
+    "scope": "exact reachable endpoint optimum; serial route cost is not optimized"
+  },
+  "headroom": {
+    "status": "found",
+    "level": "2",
+    "certificate": {
+      "schema_version": 1,
+      "kind": "factored_minimum",
+      "instance_sha256": "df1791189aeabad8574cc712339f01b0728a176ed436f0541a4e766d66fe5c43",
+      "level": "2",
+      "factors": [
+        {
+          "workloads": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "hosts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pools": [
+            0
+          ],
+          "instance": {
+            "schema_version": 1,
+            "name": "factor-0",
+            "resources": [
+              "memory"
+            ],
+            "hosts": [
+              {
+                "id": "h0",
+                "capacity": [
+                  6
+                ],
+                "headroom": [
+                  1
+                ]
+              },
+              {
+                "id": "h1",
+                "capacity": [
+                  6
+                ],
+                "headroom": [
+                  1
+                ]
+              },
+              {
+                "id": "h2",
+                "capacity": [
+                  8
+                ],
+                "headroom": [
+                  1
+                ]
+              },
+              {
+                "id": "h3",
+                "capacity": [
+                  8
+                ],
+                "headroom": [
+                  1
+                ]
+              }
+            ],
+            "workloads": [
+              {
+                "id": "w0",
+                "demand": [
+                  4
+                ],
+                "copy_overhead": [
+                  0
+                ],
+                "move_cost": 1,
+                "allowed_hosts": [
+                  "h0",
+                  "h1"
+                ],
+                "anti_affinity": null
+              },
+              {
+                "id": "w1",
+                "demand": [
+                  4
+                ],
+                "copy_overhead": [
+                  0
+                ],
+                "move_cost": 2,
+                "allowed_hosts": [
+                  "h0",
+                  "h1"
+                ],
+                "anti_affinity": null
+              },
+              {
+                "id": "w2",
+                "demand": [
+                  5
+                ],
+                "copy_overhead": [
+                  0
+                ],
+                "move_cost": 3,
+                "allowed_hosts": [
+                  "h2",
+                  "h3"
+                ],
+                "anti_affinity": null
+              },
+              {
+                "id": "w3",
+                "demand": [
+                  5
+                ],
+                "copy_overhead": [
+                  0
+                ],
+                "move_cost": 1,
+                "allowed_hosts": [
+                  "h2",
+                  "h3"
+                ],
+                "anti_affinity": null
+              }
+            ],
+            "pools": [
+              {
+                "id": "coupling-control",
+                "hosts": [
+                  "h0",
+                  "h1",
+                  "h2",
+                  "h3"
+                ],
+                "capacity": [
+                  1000
+                ],
+                "headroom": [
+                  0
+                ]
+              }
+            ],
+            "links": [
+              [
+                "h0",
+                "h1"
+              ],
+              [
+                "h2",
+                "h3"
+              ]
+            ],
+            "start": {
+              "w0": "h0",
+              "w1": "h1",
+              "w2": "h2",
+              "w3": "h3"
+            },
+            "goal": {
+              "w0": "h1",
+              "w1": "h0",
+              "w2": "h3",
+              "w3": "h2"
+            }
+          },
+          "certificate": {
+            "schema_version": 1,
+            "kind": "minimum_headroom",
+            "instance_sha256": "ae9bc3b4910e8521ae8b854f14b3c759967398ef95971b3c992d1a32b02c663e",
+            "level": "2",
+            "path": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                0,
+                0,
+                2,
+                3
+              ],
+              [
+                0,
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                3,
+                2
+              ],
+              [
+                1,
+                0,
+                3,
+                2
+              ]
+            ],
+            "cost": 7,
+            "lower_component": [
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "path": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        3,
+        2
+      ],
+      [
+        1,
+        0,
+        3,
+        2
+      ]
+    ],
+    "factor_count": 1,
+    "scope": "exact minimum of one shared scalar headroom family"
+  }
+}
