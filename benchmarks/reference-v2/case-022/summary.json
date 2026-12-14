@@ -1,0 +1,217 @@
+{
+  "budget": {
+    "max_states": 8,
+    "timeout_seconds_per_method": 10.0
+  },
+  "fixed": {
+    "artifact": "fixed.json",
+    "certificate_bytes": 0,
+    "certificate_kind": null,
+    "cost": null,
+    "elapsed_seconds": 0.00044682099996862235,
+    "expanded": 1,
+    "level": "0",
+    "path": [],
+    "reason": "state budget reached; discovered frontier is not a closed proof",
+    "status": "unknown",
+    "verification": null,
+    "verification_seconds": null
+  },
+  "greedy": {
+    "cost": 7,
+    "elapsed_seconds": 0.00016713399963919073,
+    "path": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "status": "found"
+  },
+  "headroom": {
+    "artifact": "headroom.json",
+    "certificate_bytes": 0,
+    "certificate_kind": null,
+    "cost": null,
+    "elapsed_seconds": 0.00020293199941079365,
+    "expanded": 1,
+    "level": null,
+    "path": [],
+    "reason": "state budget reached; minimum headroom is unresolved",
+    "status": "unknown",
+    "verification": null,
+    "verification_seconds": null
+  },
+  "hosts": 3,
+  "instance_sha256": "8a87187448e13ebd60897fcf0b7c3959cc9f6a227ee7f11ef64b4a42a0cf9604",
+  "name": "budget-limit",
+  "optimized": {
+    "active_hosts": 1,
+    "artifact": "optimized.json",
+    "candidate_active_hosts": 1,
+    "candidate_moved_cost": 0,
+    "candidate_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "certificate_bytes": 165,
+    "cuts": 0,
+    "elapsed_seconds": 0.002532143999815162,
+    "expanded": 0,
+    "moved_cost": 0,
+    "reason": "Reachable endpoint with independently checked path",
+    "rounds": 1,
+    "route_cost": 0,
+    "state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "found",
+    "target_instance_sha256": "991db70897b92b18ef1e242acd334d9a24196752b979c10f1d9905336566bbe9",
+    "verification": {
+      "cuts": [],
+      "path": {
+        "checked_edges": 0,
+        "checked_states": 1,
+        "cost": 0,
+        "kind": "path",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    "verification_seconds": 0.0007108979998520226
+  },
+  "placement_upper_bound": 2187,
+  "resources": 1,
+  "seed": null,
+  "static_endpoint": {
+    "active_hosts": 1,
+    "elapsed_seconds": 0.0023756990003676037,
+    "moved_cost": 0,
+    "objective": 8,
+    "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+    "route": {
+      "artifact": "static-endpoint-route.json",
+      "certificate_bytes": 165,
+      "certificate_kind": "path",
+      "cost": 0,
+      "elapsed_seconds": 0.0001421369997842703,
+      "expanded": 0,
+      "level": "0",
+      "path": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+      "status": "found",
+      "verification": {
+        "checked_edges": 0,
+        "checked_states": 1,
+        "cost": 0,
+        "kind": "path",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "verification_seconds": 0.00029523600005632034
+    },
+    "solver_status": 0,
+    "state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "feasible"
+  },
+  "workloads": 7
+}

@@ -1,0 +1,114 @@
+{
+  "certificate": {
+    "cost": 0,
+    "instance_sha256": "69c6aa1aee3a628b3ad958123a86176be34e30256b6ebd3a2f7a3eba61a4b632",
+    "kind": "path",
+    "level": "0",
+    "path": [
+      [
+        0,
+        1
+      ]
+    ],
+    "schema_version": 1
+  },
+  "instance": {
+    "goal": {
+      "w0": "h0",
+      "w1": "h1"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          3
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          3
+        ],
+        "id": "h1"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ]
+    ],
+    "name": "rational_swap",
+    "pools": [],
+    "resources": [
+      "r0"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h0",
+      "w1": "h1"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          6
+        ],
+        "id": "w0",
+        "move_cost": 1
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          6
+        ],
+        "id": "w1",
+        "move_cost": 1
+      }
+    ]
+  },
+  "result": {
+    "certificate_kind": "path",
+    "cost": 0,
+    "elapsed_seconds": 7.620199994562427e-05,
+    "expanded": 0,
+    "level": "0",
+    "path": [
+      [
+        0,
+        1
+      ]
+    ],
+    "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+    "status": "found",
+    "verification": {
+      "checked_edges": 0,
+      "checked_states": 1,
+      "cost": 0,
+      "kind": "path",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    }
+  },
+  "schema_version": 1
+}

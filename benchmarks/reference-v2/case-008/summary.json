@@ -1,0 +1,180 @@
+{
+  "budget": {
+    "max_states": 5000,
+    "timeout_seconds_per_method": 10.0
+  },
+  "fixed": {
+    "artifact": "fixed.json",
+    "certificate_bytes": 173,
+    "certificate_kind": "path",
+    "cost": 3,
+    "elapsed_seconds": 0.0007630460004293127,
+    "expanded": 5,
+    "level": "0",
+    "path": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+    "status": "found",
+    "verification": {
+      "checked_edges": 3,
+      "checked_states": 4,
+      "cost": 3,
+      "kind": "path",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    },
+    "verification_seconds": 0.00033072199948946945
+  },
+  "greedy": {
+    "cost": null,
+    "elapsed_seconds": 6.271799975365866e-05,
+    "path": [
+      [
+        0,
+        1
+      ]
+    ],
+    "scope": "No legal direct-to-goal move; detours were not searched",
+    "status": "blocked"
+  },
+  "headroom": {
+    "artifact": "headroom.json",
+    "certificate_bytes": 206,
+    "certificate_kind": "minimum_headroom",
+    "cost": 3,
+    "elapsed_seconds": 0.0003815080008280347,
+    "expanded": 3,
+    "level": "0",
+    "path": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "reason": "minimum headroom; returned route cost is feasible but not optimized",
+    "status": "found",
+    "verification": {
+      "checked_edges": 3,
+      "checked_states": 4,
+      "cost": 3,
+      "kind": "minimum_headroom",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    },
+    "verification_seconds": 0.00035146099980920553
+  },
+  "hosts": 3,
+  "instance_sha256": "8131333a9537ae31595f292735a32104fca655c06341322fd552d8c9a0249f51",
+  "name": "spare_host",
+  "optimized": {
+    "active_hosts": 2,
+    "artifact": "optimized.json",
+    "candidate_active_hosts": 2,
+    "candidate_moved_cost": 0,
+    "candidate_state": [
+      0,
+      1
+    ],
+    "certificate_bytes": 155,
+    "cuts": 0,
+    "elapsed_seconds": 0.00298305199976312,
+    "expanded": 0,
+    "moved_cost": 0,
+    "reason": "Reachable endpoint with independently checked path",
+    "rounds": 1,
+    "route_cost": 0,
+    "state": [
+      0,
+      1
+    ],
+    "status": "found",
+    "target_instance_sha256": "b0f074dd0641985f5333f634ce90bc5f5ef13b7cb5ad00e09c6d2f3815bbc3e8",
+    "verification": {
+      "cuts": [],
+      "path": {
+        "checked_edges": 0,
+        "checked_states": 1,
+        "cost": 0,
+        "kind": "path",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    "verification_seconds": 0.0007409740001094178
+  },
+  "placement_upper_bound": 9,
+  "resources": 1,
+  "seed": null,
+  "static_endpoint": {
+    "active_hosts": 2,
+    "elapsed_seconds": 0.0030640750001111883,
+    "moved_cost": 0,
+    "objective": 6,
+    "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+    "route": {
+      "artifact": "static-endpoint-route.json",
+      "certificate_bytes": 155,
+      "certificate_kind": "path",
+      "cost": 0,
+      "elapsed_seconds": 6.426100026146742e-05,
+      "expanded": 0,
+      "level": "0",
+      "path": [
+        [
+          0,
+          1
+        ]
+      ],
+      "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+      "status": "found",
+      "verification": {
+        "checked_edges": 0,
+        "checked_states": 1,
+        "cost": 0,
+        "kind": "path",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "verification_seconds": 0.00032556300084252143
+    },
+    "solver_status": 0,
+    "state": [
+      0,
+      1
+    ],
+    "status": "feasible"
+  },
+  "workloads": 2
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "name": "rational_swap",
+  "resources": [
+    "r0"
+  ],
+  "hosts": [
+    {
+      "id": "h0",
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        3
+      ]
+    },
+    {
+      "id": "h1",
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        3
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "id": "w0",
+      "demand": [
+        6
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 1
+    },
+    {
+      "id": "w1",
+      "demand": [
+        6
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 1
+    }
+  ],
+  "start": {
+    "w0": "h0",
+    "w1": "h1"
+  },
+  "goal": {
+    "w0": "h1",
+    "w1": "h0"
+  }
+}

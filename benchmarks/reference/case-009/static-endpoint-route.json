@@ -1,0 +1,190 @@
+{
+  "certificate": {
+    "instance_sha256": "1f312c912777b481a4cf0c95057dbd9a04b68439fab8f421b806ff8bb4f86a2b",
+    "kind": "closed_component",
+    "level": "0",
+    "schema_version": 1,
+    "states": [
+      [
+        1,
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  "instance": {
+    "goal": {
+      "w0": "h1",
+      "w1": "h1",
+      "w2": "h1",
+      "w3": "h1"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          3,
+          6
+        ],
+        "headroom": [
+          1,
+          1
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          11,
+          16
+        ],
+        "headroom": [
+          2,
+          1
+        ],
+        "id": "h1"
+      },
+      {
+        "capacity": [
+          2,
+          3
+        ],
+        "headroom": [
+          0,
+          2
+        ],
+        "id": "h2"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    "name": "seed-000",
+    "pools": [
+      {
+        "capacity": [
+          9,
+          15
+        ],
+        "headroom": [
+          3,
+          1
+        ],
+        "hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "id": "shared"
+      }
+    ],
+    "resources": [
+      "cpu",
+      "memory"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h1",
+      "w1": "h0",
+      "w2": "h1",
+      "w3": "h2"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          0
+        ],
+        "demand": [
+          3,
+          5
+        ],
+        "id": "w0",
+        "move_cost": 4
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          2,
+          2
+        ],
+        "demand": [
+          2,
+          5
+        ],
+        "id": "w1",
+        "move_cost": 1
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          2,
+          1
+        ],
+        "demand": [
+          2,
+          3
+        ],
+        "id": "w2",
+        "move_cost": 3
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          2
+        ],
+        "demand": [
+          2,
+          1
+        ],
+        "id": "w3",
+        "move_cost": 3
+      }
+    ]
+  },
+  "result": {
+    "certificate_kind": "closed_component",
+    "cost": null,
+    "elapsed_seconds": 0.00028086499969504075,
+    "expanded": 1,
+    "level": "0",
+    "path": [],
+    "reason": "complete reachable component excludes the goal",
+    "status": "unreachable",
+    "verification": {
+      "checked_edges": 8,
+      "checked_states": 1,
+      "cost": null,
+      "kind": "closed_component",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    }
+  },
+  "schema_version": 1
+}

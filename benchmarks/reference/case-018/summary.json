@@ -1,0 +1,119 @@
+{
+  "budget": {
+    "max_states": 5000,
+    "timeout_seconds_per_method": 10.0
+  },
+  "fixed": {
+    "artifact": "fixed.json",
+    "certificate_bytes": 164,
+    "certificate_kind": "closed_component",
+    "cost": null,
+    "elapsed_seconds": 0.00017141100033768453,
+    "expanded": 1,
+    "level": "0",
+    "path": [],
+    "reason": "complete reachable component excludes the goal",
+    "status": "unreachable",
+    "verification": {
+      "checked_edges": 8,
+      "checked_states": 1,
+      "cost": null,
+      "kind": "closed_component",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    },
+    "verification_seconds": 0.00032731200008129235
+  },
+  "greedy": {
+    "cost": null,
+    "elapsed_seconds": 8.645100024295971e-05,
+    "path": [
+      [
+        2,
+        1,
+        1,
+        0
+      ]
+    ],
+    "scope": "No legal direct-to-goal move; detours were not searched",
+    "status": "blocked"
+  },
+  "headroom": {
+    "artifact": "headroom.json",
+    "certificate_bytes": 166,
+    "certificate_kind": "headroom_unreachable",
+    "cost": null,
+    "elapsed_seconds": 0.00026505499954510015,
+    "expanded": 2,
+    "level": null,
+    "path": [],
+    "reason": "a closed finite-activation component excludes the goal for this headroom family",
+    "status": "unreachable",
+    "verification": {
+      "checked_edges": 16,
+      "checked_states": 2,
+      "cost": null,
+      "kind": "headroom_unreachable",
+      "level": null,
+      "message": "certificate independently verified",
+      "valid": true
+    },
+    "verification_seconds": 0.0005648550004480057
+  },
+  "hosts": 3,
+  "instance_sha256": "96effb4048d0f7ab8dfc110ebbf31333a3baf305072ba397e18580e073330031",
+  "name": "seed-009",
+  "optimized": {
+    "active_hosts": 3,
+    "artifact": "optimized.json",
+    "cuts": 1,
+    "elapsed_seconds": 0.006066222999834281,
+    "expanded": 1,
+    "reason": "Reachable endpoint with independently checked path",
+    "rounds": 2,
+    "route_cost": 0,
+    "status": "found"
+  },
+  "placement_upper_bound": 36,
+  "resources": 2,
+  "seed": 9,
+  "static_endpoint": {
+    "active_hosts": 2,
+    "elapsed_seconds": 0.0025499240000499412,
+    "moved_cost": 1,
+    "objective": 17,
+    "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+    "route": {
+      "artifact": "static-endpoint-route.json",
+      "certificate_bytes": 164,
+      "certificate_kind": "closed_component",
+      "cost": null,
+      "elapsed_seconds": 0.0001704480000626063,
+      "expanded": 1,
+      "level": "0",
+      "path": [],
+      "reason": "complete reachable component excludes the goal",
+      "status": "unreachable",
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "verification_seconds": 0.0005016969998905552
+    },
+    "solver_status": 0,
+    "state": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "status": "feasible"
+  },
+  "workloads": 4
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "shared_pool",
+  "resources": [
+    "r0"
+  ],
+  "hosts": [
+    {
+      "id": "h0",
+      "capacity": [
+        8
+      ],
+      "headroom": [
+        0
+      ]
+    },
+    {
+      "id": "h1",
+      "capacity": [
+        8
+      ],
+      "headroom": [
+        0
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "id": "w0",
+      "demand": [
+        4
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 1
+    },
+    {
+      "id": "w1",
+      "demand": [
+        4
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 1
+    }
+  ],
+  "start": {
+    "w0": "h0",
+    "w1": "h1"
+  },
+  "goal": {
+    "w0": "h1",
+    "w1": "h0"
+  },
+  "pools": [
+    {
+      "id": "rack",
+      "hosts": [
+        "h0",
+        "h1"
+      ],
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        1
+      ]
+    }
+  ]
+}

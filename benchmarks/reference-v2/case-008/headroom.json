@@ -1,0 +1,158 @@
+{
+  "certificate": {
+    "cost": 3,
+    "instance_sha256": "8131333a9537ae31595f292735a32104fca655c06341322fd552d8c9a0249f51",
+    "kind": "minimum_headroom",
+    "level": "0",
+    "lower_component": [],
+    "path": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "schema_version": 1
+  },
+  "instance": {
+    "goal": {
+      "w0": "h1",
+      "w1": "h0"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          0
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          0
+        ],
+        "id": "h1"
+      },
+      {
+        "capacity": [
+          6
+        ],
+        "headroom": [
+          0
+        ],
+        "id": "h2"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h0",
+        "h2"
+      ],
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    "name": "spare_host",
+    "pools": [],
+    "resources": [
+      "r0"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h0",
+      "w1": "h1"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          6
+        ],
+        "id": "w0",
+        "move_cost": 1
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          6
+        ],
+        "id": "w1",
+        "move_cost": 1
+      }
+    ]
+  },
+  "result": {
+    "certificate_kind": "minimum_headroom",
+    "cost": 3,
+    "elapsed_seconds": 0.0003815080008280347,
+    "expanded": 3,
+    "level": "0",
+    "path": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "reason": "minimum headroom; returned route cost is feasible but not optimized",
+    "status": "found",
+    "verification": {
+      "checked_edges": 3,
+      "checked_states": 4,
+      "cost": 3,
+      "kind": "minimum_headroom",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    }
+  },
+  "schema_version": 1
+}

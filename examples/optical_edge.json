@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "name": "synthetic_optical_edge",
+  "resources": [
+    "compute_units",
+    "memory_units"
+  ],
+  "hosts": [
+    {
+      "id": "h0",
+      "capacity": [
+        8,
+        12
+      ],
+      "headroom": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "h1",
+      "capacity": [
+        8,
+        12
+      ],
+      "headroom": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "h2",
+      "capacity": [
+        8,
+        12
+      ],
+      "headroom": [
+        1,
+        1
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "id": "w0",
+      "demand": [
+        4,
+        6
+      ],
+      "copy_overhead": [
+        0,
+        1
+      ],
+      "move_cost": 6,
+      "anti_affinity": "receiver-pair"
+    },
+    {
+      "id": "w1",
+      "demand": [
+        4,
+        6
+      ],
+      "copy_overhead": [
+        0,
+        1
+      ],
+      "move_cost": 6,
+      "anti_affinity": "receiver-pair"
+    },
+    {
+      "id": "w2",
+      "demand": [
+        2,
+        3
+      ],
+      "copy_overhead": [
+        0,
+        0
+      ],
+      "move_cost": 3
+    },
+    {
+      "id": "w3",
+      "demand": [
+        2,
+        3
+      ],
+      "copy_overhead": [
+        0,
+        0
+      ],
+      "move_cost": 3
+    }
+  ],
+  "start": {
+    "w0": "h0",
+    "w1": "h1",
+    "w2": "h0",
+    "w3": "h1"
+  },
+  "goal": {
+    "w0": "h1",
+    "w1": "h0",
+    "w2": "h0",
+    "w3": "h1"
+  },
+  "pools": [
+    {
+      "id": "edge-memory",
+      "hosts": [
+        "h0",
+        "h1",
+        "h2"
+      ],
+      "capacity": [
+        24,
+        24
+      ],
+      "headroom": [
+        0,
+        2
+      ]
+    }
+  ]
+}

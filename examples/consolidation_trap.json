@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "name": "consolidation_trap",
+  "resources": [
+    "r0"
+  ],
+  "hosts": [
+    {
+      "id": "h0",
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        0
+      ]
+    },
+    {
+      "id": "h1",
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        0
+      ]
+    },
+    {
+      "id": "h2",
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        0
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "id": "w0",
+      "demand": [
+        6
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 6
+    },
+    {
+      "id": "w1",
+      "demand": [
+        4
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 4
+    },
+    {
+      "id": "w2",
+      "demand": [
+        6
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 6
+    },
+    {
+      "id": "w3",
+      "demand": [
+        4
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 4
+    }
+  ],
+  "start": {
+    "w0": "h0",
+    "w1": "h0",
+    "w2": "h1",
+    "w3": "h2"
+  },
+  "goal": {
+    "w0": "h0",
+    "w1": "h0",
+    "w2": "h1",
+    "w3": "h1"
+  },
+  "pools": [
+    {
+      "id": "cluster-memory",
+      "hosts": [
+        "h0",
+        "h1",
+        "h2"
+      ],
+      "capacity": [
+        20
+      ],
+      "headroom": [
+        1
+      ]
+    }
+  ]
+}

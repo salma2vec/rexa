@@ -1,0 +1,129 @@
+{
+  "budget": {
+    "max_states": 5000,
+    "timeout_seconds_per_method": 10.0
+  },
+  "fixed": {
+    "artifact": "fixed.json",
+    "certificate_bytes": 166,
+    "certificate_kind": "closed_component",
+    "cost": null,
+    "elapsed_seconds": 0.0003085870002905722,
+    "expanded": 1,
+    "level": "0",
+    "path": [],
+    "reason": "complete reachable component excludes the goal",
+    "status": "unreachable",
+    "verification": {
+      "checked_edges": 10,
+      "checked_states": 1,
+      "cost": null,
+      "kind": "closed_component",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    },
+    "verification_seconds": 0.0004259059996911674
+  },
+  "greedy": {
+    "cost": null,
+    "elapsed_seconds": 8.812499982013833e-05,
+    "path": [
+      [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "scope": "No legal direct-to-goal move; detours were not searched",
+    "status": "blocked"
+  },
+  "headroom": {
+    "artifact": "headroom.json",
+    "certificate_bytes": 158,
+    "certificate_kind": "headroom_unreachable",
+    "cost": null,
+    "elapsed_seconds": 0.00019135799993819091,
+    "expanded": 1,
+    "level": null,
+    "path": [],
+    "reason": "a closed finite-activation component excludes the goal for this headroom family",
+    "status": "unreachable",
+    "verification": {
+      "checked_edges": 10,
+      "checked_states": 1,
+      "cost": null,
+      "kind": "headroom_unreachable",
+      "level": null,
+      "message": "certificate independently verified",
+      "valid": true
+    },
+    "verification_seconds": 0.000430523999966681
+  },
+  "hosts": 3,
+  "instance_sha256": "15526644ebdc7d9cec40512d5cdd0ad8486372b589a1566702c3f5d55b7d5077",
+  "name": "seed-006",
+  "optimized": {
+    "active_hosts": 2,
+    "artifact": "optimized.json",
+    "cuts": 0,
+    "elapsed_seconds": 0.002766107000752527,
+    "expanded": 0,
+    "reason": "Reachable endpoint with independently checked path",
+    "rounds": 1,
+    "route_cost": 0,
+    "status": "found"
+  },
+  "placement_upper_bound": 108,
+  "resources": 2,
+  "seed": 6,
+  "static_endpoint": {
+    "active_hosts": 2,
+    "elapsed_seconds": 0.002674166999895533,
+    "moved_cost": 0,
+    "objective": 26,
+    "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+    "route": {
+      "artifact": "static-endpoint-route.json",
+      "certificate_bytes": 161,
+      "certificate_kind": "path",
+      "cost": 0,
+      "elapsed_seconds": 0.00015913700008240994,
+      "expanded": 0,
+      "level": "0",
+      "path": [
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+      "status": "found",
+      "verification": {
+        "checked_edges": 0,
+        "checked_states": 1,
+        "cost": 0,
+        "kind": "path",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "verification_seconds": 0.0002595449996078969
+    },
+    "solver_status": 0,
+    "state": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "status": "feasible"
+  },
+  "workloads": 5
+}

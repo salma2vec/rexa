@@ -1,0 +1,183 @@
+{
+  "certificate": {
+    "instance_sha256": "ef116d32a17d97bf8e385f03725b4551c4bea08aebcbe7c2645f210e3c453e05",
+    "kind": "headroom_unreachable",
+    "schema_version": 1,
+    "states": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ]
+  },
+  "instance": {
+    "goal": {
+      "w0": "h0",
+      "w1": "h2",
+      "w2": "h2"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          9,
+          5
+        ],
+        "headroom": [
+          1,
+          1
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          5,
+          2
+        ],
+        "headroom": [
+          2,
+          0
+        ],
+        "id": "h1"
+      },
+      {
+        "capacity": [
+          11,
+          4
+        ],
+        "headroom": [
+          2,
+          0
+        ],
+        "id": "h2"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h0",
+        "h2"
+      ],
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    "name": "seed-002",
+    "pools": [
+      {
+        "capacity": [
+          15,
+          10
+        ],
+        "headroom": [
+          3,
+          3
+        ],
+        "hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "id": "shared"
+      }
+    ],
+    "resources": [
+      "cpu",
+      "memory"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h0",
+      "w1": "h0",
+      "w2": "h1"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          0
+        ],
+        "demand": [
+          3,
+          3
+        ],
+        "id": "w0",
+        "move_cost": 1
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          1
+        ],
+        "demand": [
+          5,
+          2
+        ],
+        "id": "w1",
+        "move_cost": 2
+      },
+      {
+        "allowed_hosts": [
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          2
+        ],
+        "demand": [
+          5,
+          1
+        ],
+        "id": "w2",
+        "move_cost": 5
+      }
+    ]
+  },
+  "result": {
+    "certificate_kind": "headroom_unreachable",
+    "cost": null,
+    "elapsed_seconds": 0.00033304199951089686,
+    "expanded": 3,
+    "level": null,
+    "path": [],
+    "reason": "a closed finite-activation component excludes the goal for this headroom family",
+    "status": "unreachable",
+    "verification": {
+      "checked_edges": 18,
+      "checked_states": 3,
+      "cost": null,
+      "kind": "headroom_unreachable",
+      "level": null,
+      "message": "certificate independently verified",
+      "valid": true
+    }
+  },
+  "schema_version": 1
+}

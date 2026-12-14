@@ -1,0 +1,2450 @@
+{
+  "cut_artifacts": [
+    {
+      "certificate": {
+        "instance_sha256": "8cd0c62d834ac9d3e54fa4ea78c2535808692bddb8f2def537ce758dfd9045e3",
+        "kind": "component_cut",
+        "level": "0",
+        "match_bound": 3,
+        "schema_version": 1,
+        "states": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "instance": {
+        "goal": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h1"
+        },
+        "hosts": [
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h0"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h1"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h2"
+          }
+        ],
+        "links": [
+          [
+            "h0",
+            "h1"
+          ],
+          [
+            "h0",
+            "h2"
+          ],
+          [
+            "h1",
+            "h2"
+          ]
+        ],
+        "name": "consolidation_trap",
+        "pools": [
+          {
+            "capacity": [
+              20
+            ],
+            "headroom": [
+              1
+            ],
+            "hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "id": "cluster-memory"
+          }
+        ],
+        "resources": [
+          "r0"
+        ],
+        "schema_version": 1,
+        "start": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "workloads": [
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w0",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w1",
+            "move_cost": 4
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w2",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w3",
+            "move_cost": 4
+          }
+        ]
+      },
+      "result": {
+        "source": "checked closed-component Hamming bound",
+        "verification": {
+          "checked_edges": 8,
+          "checked_states": 1,
+          "cost": null,
+          "kind": "component_cut",
+          "level": "0",
+          "message": "certificate independently verified",
+          "valid": true
+        }
+      },
+      "schema_version": 1
+    },
+    {
+      "certificate": {
+        "instance_sha256": "c280e05b83ea0d400c69692c6e1edd6cfd98308a1e943d3f80212412337ef68e",
+        "kind": "component_cut",
+        "level": "0",
+        "match_bound": 3,
+        "schema_version": 1,
+        "states": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          2,
+          2
+        ]
+      },
+      "instance": {
+        "goal": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h2",
+          "w3": "h2"
+        },
+        "hosts": [
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h0"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h1"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h2"
+          }
+        ],
+        "links": [
+          [
+            "h0",
+            "h1"
+          ],
+          [
+            "h0",
+            "h2"
+          ],
+          [
+            "h1",
+            "h2"
+          ]
+        ],
+        "name": "consolidation_trap",
+        "pools": [
+          {
+            "capacity": [
+              20
+            ],
+            "headroom": [
+              1
+            ],
+            "hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "id": "cluster-memory"
+          }
+        ],
+        "resources": [
+          "r0"
+        ],
+        "schema_version": 1,
+        "start": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "workloads": [
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w0",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w1",
+            "move_cost": 4
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w2",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w3",
+            "move_cost": 4
+          }
+        ]
+      },
+      "result": {
+        "source": "checked closed-component Hamming bound",
+        "verification": {
+          "checked_edges": 8,
+          "checked_states": 1,
+          "cost": null,
+          "kind": "component_cut",
+          "level": "0",
+          "message": "certificate independently verified",
+          "valid": true
+        }
+      },
+      "schema_version": 1
+    },
+    {
+      "certificate": {
+        "instance_sha256": "9117242293165d66c6ec2bca285f61546153745098628dd8a3da8dd0e9e66ad3",
+        "kind": "component_cut",
+        "level": "0",
+        "match_bound": 2,
+        "schema_version": 1,
+        "states": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "target": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "instance": {
+        "goal": {
+          "w0": "h0",
+          "w1": "h1",
+          "w2": "h1",
+          "w3": "h0"
+        },
+        "hosts": [
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h0"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h1"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h2"
+          }
+        ],
+        "links": [
+          [
+            "h0",
+            "h1"
+          ],
+          [
+            "h0",
+            "h2"
+          ],
+          [
+            "h1",
+            "h2"
+          ]
+        ],
+        "name": "consolidation_trap",
+        "pools": [
+          {
+            "capacity": [
+              20
+            ],
+            "headroom": [
+              1
+            ],
+            "hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "id": "cluster-memory"
+          }
+        ],
+        "resources": [
+          "r0"
+        ],
+        "schema_version": 1,
+        "start": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "workloads": [
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w0",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w1",
+            "move_cost": 4
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w2",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w3",
+            "move_cost": 4
+          }
+        ]
+      },
+      "result": {
+        "source": "checked closed-component Hamming bound",
+        "verification": {
+          "checked_edges": 8,
+          "checked_states": 1,
+          "cost": null,
+          "kind": "component_cut",
+          "level": "0",
+          "message": "certificate independently verified",
+          "valid": true
+        }
+      },
+      "schema_version": 1
+    },
+    {
+      "certificate": {
+        "instance_sha256": "79b39cc1e01b682bfed534d53a568b08c06da30d73033acfb93cc4252a2953f5",
+        "kind": "component_cut",
+        "level": "0",
+        "match_bound": 2,
+        "schema_version": 1,
+        "states": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "target": [
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      "instance": {
+        "goal": {
+          "w0": "h2",
+          "w1": "h1",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "hosts": [
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h0"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h1"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h2"
+          }
+        ],
+        "links": [
+          [
+            "h0",
+            "h1"
+          ],
+          [
+            "h0",
+            "h2"
+          ],
+          [
+            "h1",
+            "h2"
+          ]
+        ],
+        "name": "consolidation_trap",
+        "pools": [
+          {
+            "capacity": [
+              20
+            ],
+            "headroom": [
+              1
+            ],
+            "hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "id": "cluster-memory"
+          }
+        ],
+        "resources": [
+          "r0"
+        ],
+        "schema_version": 1,
+        "start": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "workloads": [
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w0",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w1",
+            "move_cost": 4
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w2",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w3",
+            "move_cost": 4
+          }
+        ]
+      },
+      "result": {
+        "source": "checked closed-component Hamming bound",
+        "verification": {
+          "checked_edges": 8,
+          "checked_states": 1,
+          "cost": null,
+          "kind": "component_cut",
+          "level": "0",
+          "message": "certificate independently verified",
+          "valid": true
+        }
+      },
+      "schema_version": 1
+    },
+    {
+      "certificate": {
+        "instance_sha256": "e7889d0006a07c8470a75dc54e40bf63c4ccbdf5480d9147e5d9213e7f3bd048",
+        "kind": "component_cut",
+        "level": "0",
+        "match_bound": 2,
+        "schema_version": 1,
+        "states": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "target": [
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      "instance": {
+        "goal": {
+          "w0": "h2",
+          "w1": "h0",
+          "w2": "h0",
+          "w3": "h2"
+        },
+        "hosts": [
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h0"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h1"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h2"
+          }
+        ],
+        "links": [
+          [
+            "h0",
+            "h1"
+          ],
+          [
+            "h0",
+            "h2"
+          ],
+          [
+            "h1",
+            "h2"
+          ]
+        ],
+        "name": "consolidation_trap",
+        "pools": [
+          {
+            "capacity": [
+              20
+            ],
+            "headroom": [
+              1
+            ],
+            "hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "id": "cluster-memory"
+          }
+        ],
+        "resources": [
+          "r0"
+        ],
+        "schema_version": 1,
+        "start": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "workloads": [
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w0",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w1",
+            "move_cost": 4
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w2",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w3",
+            "move_cost": 4
+          }
+        ]
+      },
+      "result": {
+        "source": "checked closed-component Hamming bound",
+        "verification": {
+          "checked_edges": 8,
+          "checked_states": 1,
+          "cost": null,
+          "kind": "component_cut",
+          "level": "0",
+          "message": "certificate independently verified",
+          "valid": true
+        }
+      },
+      "schema_version": 1
+    },
+    {
+      "certificate": {
+        "instance_sha256": "15f875f2ef60a29fba33af489242a5c6b9a8df9c6e93c9d1ead872dc36341f37",
+        "kind": "component_cut",
+        "level": "0",
+        "match_bound": 1,
+        "schema_version": 1,
+        "states": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "target": [
+          2,
+          2,
+          1,
+          1
+        ]
+      },
+      "instance": {
+        "goal": {
+          "w0": "h2",
+          "w1": "h2",
+          "w2": "h1",
+          "w3": "h1"
+        },
+        "hosts": [
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h0"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h1"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h2"
+          }
+        ],
+        "links": [
+          [
+            "h0",
+            "h1"
+          ],
+          [
+            "h0",
+            "h2"
+          ],
+          [
+            "h1",
+            "h2"
+          ]
+        ],
+        "name": "consolidation_trap",
+        "pools": [
+          {
+            "capacity": [
+              20
+            ],
+            "headroom": [
+              1
+            ],
+            "hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "id": "cluster-memory"
+          }
+        ],
+        "resources": [
+          "r0"
+        ],
+        "schema_version": 1,
+        "start": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "workloads": [
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w0",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w1",
+            "move_cost": 4
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w2",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w3",
+            "move_cost": 4
+          }
+        ]
+      },
+      "result": {
+        "source": "checked closed-component Hamming bound",
+        "verification": {
+          "checked_edges": 8,
+          "checked_states": 1,
+          "cost": null,
+          "kind": "component_cut",
+          "level": "0",
+          "message": "certificate independently verified",
+          "valid": true
+        }
+      },
+      "schema_version": 1
+    },
+    {
+      "certificate": {
+        "instance_sha256": "0dc6641e1a5b8e0b8cdd72e08d530361fa76bab2d1de1a34a8fb17072c963a5a",
+        "kind": "component_cut",
+        "level": "0",
+        "match_bound": 1,
+        "schema_version": 1,
+        "states": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "target": [
+          0,
+          2,
+          2,
+          0
+        ]
+      },
+      "instance": {
+        "goal": {
+          "w0": "h0",
+          "w1": "h2",
+          "w2": "h2",
+          "w3": "h0"
+        },
+        "hosts": [
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h0"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h1"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h2"
+          }
+        ],
+        "links": [
+          [
+            "h0",
+            "h1"
+          ],
+          [
+            "h0",
+            "h2"
+          ],
+          [
+            "h1",
+            "h2"
+          ]
+        ],
+        "name": "consolidation_trap",
+        "pools": [
+          {
+            "capacity": [
+              20
+            ],
+            "headroom": [
+              1
+            ],
+            "hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "id": "cluster-memory"
+          }
+        ],
+        "resources": [
+          "r0"
+        ],
+        "schema_version": 1,
+        "start": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "workloads": [
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w0",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w1",
+            "move_cost": 4
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w2",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w3",
+            "move_cost": 4
+          }
+        ]
+      },
+      "result": {
+        "source": "checked closed-component Hamming bound",
+        "verification": {
+          "checked_edges": 8,
+          "checked_states": 1,
+          "cost": null,
+          "kind": "component_cut",
+          "level": "0",
+          "message": "certificate independently verified",
+          "valid": true
+        }
+      },
+      "schema_version": 1
+    },
+    {
+      "certificate": {
+        "instance_sha256": "e9aa02d1414c6053abc55f56b96fce75ba7476f782184d13ccabdbc9e1fefa63",
+        "kind": "component_cut",
+        "level": "0",
+        "match_bound": 1,
+        "schema_version": 1,
+        "states": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "target": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "instance": {
+        "goal": {
+          "w0": "h1",
+          "w1": "h0",
+          "w2": "h0",
+          "w3": "h1"
+        },
+        "hosts": [
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h0"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h1"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h2"
+          }
+        ],
+        "links": [
+          [
+            "h0",
+            "h1"
+          ],
+          [
+            "h0",
+            "h2"
+          ],
+          [
+            "h1",
+            "h2"
+          ]
+        ],
+        "name": "consolidation_trap",
+        "pools": [
+          {
+            "capacity": [
+              20
+            ],
+            "headroom": [
+              1
+            ],
+            "hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "id": "cluster-memory"
+          }
+        ],
+        "resources": [
+          "r0"
+        ],
+        "schema_version": 1,
+        "start": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "workloads": [
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w0",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w1",
+            "move_cost": 4
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w2",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w3",
+            "move_cost": 4
+          }
+        ]
+      },
+      "result": {
+        "source": "checked closed-component Hamming bound",
+        "verification": {
+          "checked_edges": 8,
+          "checked_states": 1,
+          "cost": null,
+          "kind": "component_cut",
+          "level": "0",
+          "message": "certificate independently verified",
+          "valid": true
+        }
+      },
+      "schema_version": 1
+    },
+    {
+      "certificate": {
+        "instance_sha256": "2b65caff2310eff4258d0bfeac64e9e576a8bc5f0911b3a2fc0f6c8f83402ead",
+        "kind": "component_cut",
+        "level": "0",
+        "match_bound": 1,
+        "schema_version": 1,
+        "states": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "target": [
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "instance": {
+        "goal": {
+          "w0": "h1",
+          "w1": "h1",
+          "w2": "h2",
+          "w3": "h2"
+        },
+        "hosts": [
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h0"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h1"
+          },
+          {
+            "capacity": [
+              10
+            ],
+            "headroom": [
+              0
+            ],
+            "id": "h2"
+          }
+        ],
+        "links": [
+          [
+            "h0",
+            "h1"
+          ],
+          [
+            "h0",
+            "h2"
+          ],
+          [
+            "h1",
+            "h2"
+          ]
+        ],
+        "name": "consolidation_trap",
+        "pools": [
+          {
+            "capacity": [
+              20
+            ],
+            "headroom": [
+              1
+            ],
+            "hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "id": "cluster-memory"
+          }
+        ],
+        "resources": [
+          "r0"
+        ],
+        "schema_version": 1,
+        "start": {
+          "w0": "h0",
+          "w1": "h0",
+          "w2": "h1",
+          "w3": "h2"
+        },
+        "workloads": [
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w0",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w1",
+            "move_cost": 4
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              6
+            ],
+            "id": "w2",
+            "move_cost": 6
+          },
+          {
+            "allowed_hosts": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "anti_affinity": null,
+            "copy_overhead": [
+              0
+            ],
+            "demand": [
+              4
+            ],
+            "id": "w3",
+            "move_cost": 4
+          }
+        ]
+      },
+      "result": {
+        "source": "checked closed-component Hamming bound",
+        "verification": {
+          "checked_edges": 8,
+          "checked_states": 1,
+          "cost": null,
+          "kind": "component_cut",
+          "level": "0",
+          "message": "certificate independently verified",
+          "valid": true
+        }
+      },
+      "schema_version": 1
+    }
+  ],
+  "elapsed_seconds": 0.1295333500002016,
+  "endpoint": {
+    "active_hosts": 3,
+    "moved_cost": 0,
+    "objective": 63,
+    "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+    "solver_status": 0,
+    "state": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "status": "feasible"
+  },
+  "expanded": 9,
+  "level": "0",
+  "path_artifact": {
+    "certificate": {
+      "cost": 0,
+      "instance_sha256": "463e8f93500f57d9f6af152f67da8124889a4ce4deda7dad64acc3332515fa5b",
+      "kind": "path",
+      "level": "0",
+      "path": [
+        [
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      "schema_version": 1
+    },
+    "instance": {
+      "goal": {
+        "w0": "h0",
+        "w1": "h0",
+        "w2": "h1",
+        "w3": "h2"
+      },
+      "hosts": [
+        {
+          "capacity": [
+            10
+          ],
+          "headroom": [
+            0
+          ],
+          "id": "h0"
+        },
+        {
+          "capacity": [
+            10
+          ],
+          "headroom": [
+            0
+          ],
+          "id": "h1"
+        },
+        {
+          "capacity": [
+            10
+          ],
+          "headroom": [
+            0
+          ],
+          "id": "h2"
+        }
+      ],
+      "links": [
+        [
+          "h0",
+          "h1"
+        ],
+        [
+          "h0",
+          "h2"
+        ],
+        [
+          "h1",
+          "h2"
+        ]
+      ],
+      "name": "consolidation_trap",
+      "pools": [
+        {
+          "capacity": [
+            20
+          ],
+          "headroom": [
+            1
+          ],
+          "hosts": [
+            "h0",
+            "h1",
+            "h2"
+          ],
+          "id": "cluster-memory"
+        }
+      ],
+      "resources": [
+        "r0"
+      ],
+      "schema_version": 1,
+      "start": {
+        "w0": "h0",
+        "w1": "h0",
+        "w2": "h1",
+        "w3": "h2"
+      },
+      "workloads": [
+        {
+          "allowed_hosts": [
+            "h0",
+            "h1",
+            "h2"
+          ],
+          "anti_affinity": null,
+          "copy_overhead": [
+            0
+          ],
+          "demand": [
+            6
+          ],
+          "id": "w0",
+          "move_cost": 6
+        },
+        {
+          "allowed_hosts": [
+            "h0",
+            "h1",
+            "h2"
+          ],
+          "anti_affinity": null,
+          "copy_overhead": [
+            0
+          ],
+          "demand": [
+            4
+          ],
+          "id": "w1",
+          "move_cost": 4
+        },
+        {
+          "allowed_hosts": [
+            "h0",
+            "h1",
+            "h2"
+          ],
+          "anti_affinity": null,
+          "copy_overhead": [
+            0
+          ],
+          "demand": [
+            6
+          ],
+          "id": "w2",
+          "move_cost": 6
+        },
+        {
+          "allowed_hosts": [
+            "h0",
+            "h1",
+            "h2"
+          ],
+          "anti_affinity": null,
+          "copy_overhead": [
+            0
+          ],
+          "demand": [
+            4
+          ],
+          "id": "w3",
+          "move_cost": 4
+        }
+      ]
+    },
+    "result": {
+      "endpoint": {
+        "active_hosts": 3,
+        "moved_cost": 0,
+        "objective": 63,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "status": "feasible"
+      },
+      "search": {
+        "certificate_kind": "path",
+        "cost": 0,
+        "elapsed_seconds": 0.0001392920003127074,
+        "expanded": 0,
+        "level": "0",
+        "path": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+        "status": "found"
+      },
+      "verification": {
+        "checked_edges": 0,
+        "checked_states": 1,
+        "cost": 0,
+        "kind": "path",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    "schema_version": 1
+  },
+  "reason": "Reachable endpoint with independently checked path",
+  "round_log": [
+    {
+      "cut_verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "component_cut",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 4,
+        "objective": 46,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "status": "feasible"
+      },
+      "round": 1,
+      "search": {
+        "certificate_kind": "closed_component",
+        "cost": null,
+        "elapsed_seconds": 0.0003435560001889826,
+        "expanded": 1,
+        "level": "0",
+        "path": [],
+        "reason": "complete reachable component excludes the goal",
+        "status": "unreachable"
+      },
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    {
+      "cut_verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "component_cut",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 6,
+        "objective": 48,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "status": "feasible"
+      },
+      "round": 2,
+      "search": {
+        "certificate_kind": "closed_component",
+        "cost": null,
+        "elapsed_seconds": 0.00039031400046951603,
+        "expanded": 1,
+        "level": "0",
+        "path": [],
+        "reason": "complete reachable component excludes the goal",
+        "status": "unreachable"
+      },
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    {
+      "cut_verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "component_cut",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 8,
+        "objective": 50,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "status": "feasible"
+      },
+      "round": 3,
+      "search": {
+        "certificate_kind": "closed_component",
+        "cost": null,
+        "elapsed_seconds": 0.00044914499994774815,
+        "expanded": 1,
+        "level": "0",
+        "path": [],
+        "reason": "complete reachable component excludes the goal",
+        "status": "unreachable"
+      },
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    {
+      "cut_verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "component_cut",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 10,
+        "objective": 52,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "status": "feasible"
+      },
+      "round": 4,
+      "search": {
+        "certificate_kind": "closed_component",
+        "cost": null,
+        "elapsed_seconds": 0.0004190580002614297,
+        "expanded": 1,
+        "level": "0",
+        "path": [],
+        "reason": "complete reachable component excludes the goal",
+        "status": "unreachable"
+      },
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    {
+      "cut_verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "component_cut",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 12,
+        "objective": 54,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "status": "feasible"
+      },
+      "round": 5,
+      "search": {
+        "certificate_kind": "closed_component",
+        "cost": null,
+        "elapsed_seconds": 0.000433936000263202,
+        "expanded": 1,
+        "level": "0",
+        "path": [],
+        "reason": "complete reachable component excludes the goal",
+        "status": "unreachable"
+      },
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    {
+      "cut_verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "component_cut",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 14,
+        "objective": 56,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "status": "feasible"
+      },
+      "round": 6,
+      "search": {
+        "certificate_kind": "closed_component",
+        "cost": null,
+        "elapsed_seconds": 0.00038722899989807047,
+        "expanded": 1,
+        "level": "0",
+        "path": [],
+        "reason": "complete reachable component excludes the goal",
+        "status": "unreachable"
+      },
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    {
+      "cut_verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "component_cut",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 14,
+        "objective": 56,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "status": "feasible"
+      },
+      "round": 7,
+      "search": {
+        "certificate_kind": "closed_component",
+        "cost": null,
+        "elapsed_seconds": 0.000441781000517949,
+        "expanded": 1,
+        "level": "0",
+        "path": [],
+        "reason": "complete reachable component excludes the goal",
+        "status": "unreachable"
+      },
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    {
+      "cut_verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "component_cut",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 16,
+        "objective": 58,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "status": "feasible"
+      },
+      "round": 8,
+      "search": {
+        "certificate_kind": "closed_component",
+        "cost": null,
+        "elapsed_seconds": 0.00036360400008561555,
+        "expanded": 1,
+        "level": "0",
+        "path": [],
+        "reason": "complete reachable component excludes the goal",
+        "status": "unreachable"
+      },
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    {
+      "cut_verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "component_cut",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 16,
+        "objective": 58,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "status": "feasible"
+      },
+      "round": 9,
+      "search": {
+        "certificate_kind": "closed_component",
+        "cost": null,
+        "elapsed_seconds": 0.0003869180000037886,
+        "expanded": 1,
+        "level": "0",
+        "path": [],
+        "reason": "complete reachable component excludes the goal",
+        "status": "unreachable"
+      },
+      "verification": {
+        "checked_edges": 8,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    {
+      "endpoint": {
+        "active_hosts": 3,
+        "moved_cost": 0,
+        "objective": 63,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "status": "feasible"
+      },
+      "round": 10,
+      "search": {
+        "certificate_kind": "path",
+        "cost": 0,
+        "elapsed_seconds": 0.0001392920003127074,
+        "expanded": 0,
+        "level": "0",
+        "path": [
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+        "status": "found"
+      },
+      "verification": {
+        "checked_edges": 0,
+        "checked_states": 1,
+        "cost": 0,
+        "kind": "path",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    }
+  ],
+  "rounds": 10,
+  "scope": {
+    "budgets": "Shared round / expansion limits and cooperative wall-clock deadline",
+    "cut_authority": "Independently checked closed-component Hamming bounds at this exact level",
+    "drains": "Endpoint exclusions; intermediate migrations may use a drained host",
+    "endpoint_authority": "Numerical HiGHS report; no independently proved MILP optimum or infeasibility",
+    "objective": "Active endpoint hosts first, then workload cost moved from the start",
+    "path_authority": "Independent execution check under the declared serial migration model"
+  },
+  "status": "found",
+  "target_instance": {
+    "goal": {
+      "w0": "h0",
+      "w1": "h0",
+      "w2": "h1",
+      "w3": "h2"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          0
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          0
+        ],
+        "id": "h1"
+      },
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          0
+        ],
+        "id": "h2"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h0",
+        "h2"
+      ],
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    "name": "consolidation_trap",
+    "pools": [
+      {
+        "capacity": [
+          20
+        ],
+        "headroom": [
+          1
+        ],
+        "hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "id": "cluster-memory"
+      }
+    ],
+    "resources": [
+      "r0"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h0",
+      "w1": "h0",
+      "w2": "h1",
+      "w3": "h2"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          6
+        ],
+        "id": "w0",
+        "move_cost": 6
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          4
+        ],
+        "id": "w1",
+        "move_cost": 4
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          6
+        ],
+        "id": "w2",
+        "move_cost": 6
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          4
+        ],
+        "id": "w3",
+        "move_cost": 4
+      }
+    ]
+  }
+}

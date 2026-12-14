@@ -1,0 +1,128 @@
+{
+  "budget": {
+    "max_states": 5000,
+    "timeout_seconds_per_method": 10.0
+  },
+  "fixed": {
+    "artifact": "fixed.json",
+    "certificate_bytes": 160,
+    "certificate_kind": "closed_component",
+    "cost": null,
+    "elapsed_seconds": 0.00012994299959245836,
+    "expanded": 1,
+    "level": "0",
+    "path": [],
+    "reason": "complete reachable component excludes the goal",
+    "status": "unreachable",
+    "verification": {
+      "checked_edges": 2,
+      "checked_states": 1,
+      "cost": null,
+      "kind": "closed_component",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    },
+    "verification_seconds": 0.0002779790002023219
+  },
+  "greedy": {
+    "cost": null,
+    "elapsed_seconds": 7.262600047397427e-05,
+    "path": [
+      [
+        0,
+        1
+      ]
+    ],
+    "scope": "No legal direct-to-goal move; detours were not searched",
+    "status": "blocked"
+  },
+  "headroom": {
+    "artifact": "headroom.json",
+    "certificate_bytes": 205,
+    "certificate_kind": "minimum_headroom",
+    "cost": 2,
+    "elapsed_seconds": 0.00018146900038118474,
+    "expanded": 2,
+    "level": "1",
+    "path": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "reason": "minimum headroom; returned route cost is feasible but not optimized",
+    "status": "found",
+    "verification": {
+      "checked_edges": 4,
+      "checked_states": 4,
+      "cost": 2,
+      "kind": "minimum_headroom",
+      "level": "1",
+      "message": "certificate independently verified",
+      "valid": true
+    },
+    "verification_seconds": 0.00038318600036291173
+  },
+  "hosts": 2,
+  "instance_sha256": "7e1a4f13e3300a7585d58d7f9ea9bc2774baa861d386c98723ccd28515e9d87a",
+  "name": "copy_buffer",
+  "optimized": {
+    "active_hosts": 2,
+    "artifact": "optimized.json",
+    "cuts": 2,
+    "elapsed_seconds": 0.010644095000316156,
+    "expanded": 2,
+    "reason": "Reachable endpoint with independently checked path",
+    "rounds": 3,
+    "route_cost": 0,
+    "status": "found"
+  },
+  "placement_upper_bound": 4,
+  "resources": 1,
+  "seed": null,
+  "static_endpoint": {
+    "active_hosts": 1,
+    "elapsed_seconds": 0.003126972000245587,
+    "moved_cost": 1,
+    "objective": 4,
+    "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+    "route": {
+      "artifact": "static-endpoint-route.json",
+      "certificate_bytes": 160,
+      "certificate_kind": "closed_component",
+      "cost": null,
+      "elapsed_seconds": 0.00018032600019068923,
+      "expanded": 1,
+      "level": "0",
+      "path": [],
+      "reason": "complete reachable component excludes the goal",
+      "status": "unreachable",
+      "verification": {
+        "checked_edges": 2,
+        "checked_states": 1,
+        "cost": null,
+        "kind": "closed_component",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      },
+      "verification_seconds": 0.00042161800047324505
+    },
+    "solver_status": 0,
+    "state": [
+      1,
+      1
+    ],
+    "status": "feasible"
+  },
+  "workloads": 2
+}

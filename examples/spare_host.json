@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "name": "spare_host",
+  "resources": [
+    "r0"
+  ],
+  "hosts": [
+    {
+      "id": "h0",
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        0
+      ]
+    },
+    {
+      "id": "h1",
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        0
+      ]
+    },
+    {
+      "id": "h2",
+      "capacity": [
+        6
+      ],
+      "headroom": [
+        0
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "id": "w0",
+      "demand": [
+        6
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 1
+    },
+    {
+      "id": "w1",
+      "demand": [
+        6
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 1
+    }
+  ],
+  "start": {
+    "w0": "h0",
+    "w1": "h1"
+  },
+  "goal": {
+    "w0": "h1",
+    "w1": "h0"
+  }
+}

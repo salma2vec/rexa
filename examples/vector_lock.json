@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "name": "vector_lock",
+  "resources": [
+    "cpu",
+    "memory"
+  ],
+  "hosts": [
+    {
+      "id": "h0",
+      "capacity": [
+        8,
+        8
+      ],
+      "headroom": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "h1",
+      "capacity": [
+        8,
+        8
+      ],
+      "headroom": [
+        1,
+        1
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "id": "w0",
+      "demand": [
+        7,
+        2
+      ],
+      "copy_overhead": [
+        0,
+        0
+      ],
+      "move_cost": 1
+    },
+    {
+      "id": "w1",
+      "demand": [
+        2,
+        7
+      ],
+      "copy_overhead": [
+        0,
+        0
+      ],
+      "move_cost": 1
+    }
+  ],
+  "start": {
+    "w0": "h0",
+    "w1": "h1"
+  },
+  "goal": {
+    "w0": "h1",
+    "w1": "h0"
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "certificate": {
+    "cost": 5,
+    "instance_sha256": "900bfa611077b94e3fa7309a9b6a6ca62cd2ccccc6477411e2c654374834ff88",
+    "kind": "minimum_headroom",
+    "level": "4",
+    "lower_component": [
+      [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    "path": [
+      [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    ],
+    "schema_version": 1
+  },
+  "instance": {
+    "goal": {
+      "w0": "h0",
+      "w1": "h1",
+      "w2": "h1",
+      "w3": "h1",
+      "w4": "h2"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          3,
+          5
+        ],
+        "headroom": [
+          1,
+          2
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          11,
+          10
+        ],
+        "headroom": [
+          2,
+          1
+        ],
+        "id": "h1"
+      },
+      {
+        "capacity": [
+          3,
+          4
+        ],
+        "headroom": [
+          1,
+          1
+        ],
+        "id": "h2"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h0",
+        "h2"
+      ],
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    "name": "seed-010",
+    "pools": [
+      {
+        "capacity": [
+          17,
+          13
+        ],
+        "headroom": [
+          1,
+          2
+        ],
+        "hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "id": "shared"
+      }
+    ],
+    "resources": [
+      "cpu",
+      "memory"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h0",
+      "w1": "h1",
+      "w2": "h1",
+      "w3": "h2",
+      "w4": "h0"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          2
+        ],
+        "demand": [
+          2,
+          1
+        ],
+        "id": "w0",
+        "move_cost": 5
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          1,
+          2
+        ],
+        "demand": [
+          5,
+          4
+        ],
+        "id": "w1",
+        "move_cost": 2
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          1
+        ],
+        "demand": [
+          3,
+          1
+        ],
+        "id": "w2",
+        "move_cost": 2
+      },
+      {
+        "allowed_hosts": [
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          0
+        ],
+        "demand": [
+          2,
+          3
+        ],
+        "id": "w3",
+        "move_cost": 4
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          1,
+          2
+        ],
+        "demand": [
+          1,
+          4
+        ],
+        "id": "w4",
+        "move_cost": 1
+      }
+    ]
+  },
+  "result": {
+    "certificate_kind": "minimum_headroom",
+    "cost": 5,
+    "elapsed_seconds": 0.005983187999845541,
+    "expanded": 22,
+    "level": "4",
+    "path": [
+      [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    ],
+    "reason": "minimum headroom; returned route cost is feasible but not optimized",
+    "status": "found",
+    "verification": {
+      "checked_edges": 172,
+      "checked_states": 20,
+      "cost": 5,
+      "kind": "minimum_headroom",
+      "level": "4",
+      "message": "certificate independently verified",
+      "valid": true
+    }
+  },
+  "schema_version": 1
+}

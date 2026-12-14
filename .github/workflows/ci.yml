@@ -1,0 +1,44 @@
+name: Verify Rexa
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e '.[dev]'
+      - name: Exact oracles, certificate mutations and integration tests
+        run: python -m pytest -q
+      - name: CLI proof and retained controls
+        run: |
+          rexa headroom examples/rational_swap.json --output local-runs/proof.json
+          rexa verify local-runs/proof.json --expected-instance examples/rational_swap.json
+          rexa topology examples/rational_swap.json --certificate local-runs/proof.json --html local-runs/explorer.html --output local-runs/topology.json
+          rexa bench --examples examples --output local-runs/ci-benchmark --seeds 2 --max-states 5000 --timeout 10
+      - name: Build and exercise installed wheel outside checkout
+        run: |
+          python -m build
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          rexa_wheel_test="$(mktemp -d)"
+          cd "$rexa_wheel_test"
+          python -m rexa headroom "$GITHUB_WORKSPACE/examples/rational_swap.json" --output wheel-proof.json
+          rexa verify wheel-proof.json --expected-instance "$GITHUB_WORKSPACE/examples/rational_swap.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rexa-${{ matrix.python }}-evidence
+          path: local-runs/
+          retention-days: 7

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "name": "affinity_lock",
+  "resources": [
+    "r0"
+  ],
+  "hosts": [
+    {
+      "id": "h0",
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        1
+      ]
+    },
+    {
+      "id": "h1",
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        1
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "id": "w0",
+      "demand": [
+        2
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 1,
+      "anti_affinity": "replicas"
+    },
+    {
+      "id": "w1",
+      "demand": [
+        2
+      ],
+      "copy_overhead": [
+        0
+      ],
+      "move_cost": 1,
+      "anti_affinity": "replicas"
+    }
+  ],
+  "start": {
+    "w0": "h0",
+    "w1": "h1"
+  },
+  "goal": {
+    "w0": "h1",
+    "w1": "h0"
+  }
+}

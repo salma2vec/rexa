@@ -1,0 +1,133 @@
+{
+  "certificate": {
+    "cost": 0,
+    "instance_sha256": "b0f074dd0641985f5333f634ce90bc5f5ef13b7cb5ad00e09c6d2f3815bbc3e8",
+    "kind": "path",
+    "level": "0",
+    "path": [
+      [
+        0,
+        1
+      ]
+    ],
+    "schema_version": 1
+  },
+  "instance": {
+    "goal": {
+      "w0": "h0",
+      "w1": "h1"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          0
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          0
+        ],
+        "id": "h1"
+      },
+      {
+        "capacity": [
+          6
+        ],
+        "headroom": [
+          0
+        ],
+        "id": "h2"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h0",
+        "h2"
+      ],
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    "name": "spare_host",
+    "pools": [],
+    "resources": [
+      "r0"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h0",
+      "w1": "h1"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          6
+        ],
+        "id": "w0",
+        "move_cost": 1
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          6
+        ],
+        "id": "w1",
+        "move_cost": 1
+      }
+    ]
+  },
+  "result": {
+    "certificate_kind": "path",
+    "cost": 0,
+    "elapsed_seconds": 6.426100026146742e-05,
+    "expanded": 0,
+    "level": "0",
+    "path": [
+      [
+        0,
+        1
+      ]
+    ],
+    "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+    "status": "found",
+    "verification": {
+      "checked_edges": 0,
+      "checked_states": 1,
+      "cost": 0,
+      "kind": "path",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    }
+  },
+  "schema_version": 1
+}

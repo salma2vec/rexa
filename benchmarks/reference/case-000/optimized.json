@@ -1,0 +1,272 @@
+{
+  "cut_artifacts": [],
+  "elapsed_seconds": 0.003450105999945663,
+  "endpoint": {
+    "active_hosts": 2,
+    "moved_cost": 0,
+    "objective": 6,
+    "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+    "solver_status": 0,
+    "state": [
+      0,
+      1
+    ],
+    "status": "feasible"
+  },
+  "expanded": 0,
+  "level": "0",
+  "path_artifact": {
+    "certificate": {
+      "cost": 0,
+      "instance_sha256": "9562d1088c75b2f5f93ee512276151a7e6772ada3c2ad336b75d156cd8cf1f54",
+      "kind": "path",
+      "level": "0",
+      "path": [
+        [
+          0,
+          1
+        ]
+      ],
+      "schema_version": 1
+    },
+    "instance": {
+      "goal": {
+        "w0": "h0",
+        "w1": "h1"
+      },
+      "hosts": [
+        {
+          "capacity": [
+            10
+          ],
+          "headroom": [
+            1
+          ],
+          "id": "h0"
+        },
+        {
+          "capacity": [
+            10
+          ],
+          "headroom": [
+            1
+          ],
+          "id": "h1"
+        }
+      ],
+      "links": [
+        [
+          "h0",
+          "h1"
+        ]
+      ],
+      "name": "affinity_lock",
+      "pools": [],
+      "resources": [
+        "r0"
+      ],
+      "schema_version": 1,
+      "start": {
+        "w0": "h0",
+        "w1": "h1"
+      },
+      "workloads": [
+        {
+          "allowed_hosts": [
+            "h0",
+            "h1"
+          ],
+          "anti_affinity": "replicas",
+          "copy_overhead": [
+            0
+          ],
+          "demand": [
+            2
+          ],
+          "id": "w0",
+          "move_cost": 1
+        },
+        {
+          "allowed_hosts": [
+            "h0",
+            "h1"
+          ],
+          "anti_affinity": "replicas",
+          "copy_overhead": [
+            0
+          ],
+          "demand": [
+            2
+          ],
+          "id": "w1",
+          "move_cost": 1
+        }
+      ]
+    },
+    "result": {
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 0,
+        "objective": 6,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          0,
+          1
+        ],
+        "status": "feasible"
+      },
+      "search": {
+        "certificate_kind": "path",
+        "cost": 0,
+        "elapsed_seconds": 7.594199996674433e-05,
+        "expanded": 0,
+        "level": "0",
+        "path": [
+          [
+            0,
+            1
+          ]
+        ],
+        "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+        "status": "found"
+      },
+      "verification": {
+        "checked_edges": 0,
+        "checked_states": 1,
+        "cost": 0,
+        "kind": "path",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    },
+    "schema_version": 1
+  },
+  "reason": "Reachable endpoint with independently checked path",
+  "round_log": [
+    {
+      "endpoint": {
+        "active_hosts": 2,
+        "moved_cost": 0,
+        "objective": 6,
+        "reason": "Exact-feasible assignment; HiGHS optimality report is numerical, not independently proved",
+        "solver_status": 0,
+        "state": [
+          0,
+          1
+        ],
+        "status": "feasible"
+      },
+      "round": 1,
+      "search": {
+        "certificate_kind": "path",
+        "cost": 0,
+        "elapsed_seconds": 7.594199996674433e-05,
+        "expanded": 0,
+        "level": "0",
+        "path": [
+          [
+            0,
+            1
+          ]
+        ],
+        "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+        "status": "found"
+      },
+      "verification": {
+        "checked_edges": 0,
+        "checked_states": 1,
+        "cost": 0,
+        "kind": "path",
+        "level": "0",
+        "message": "certificate independently verified",
+        "valid": true
+      }
+    }
+  ],
+  "rounds": 1,
+  "scope": {
+    "budgets": "Shared round / expansion limits and cooperative wall-clock deadline",
+    "cut_authority": "Independently checked closed-component Hamming bounds at this exact level",
+    "drains": "Endpoint exclusions; intermediate migrations may use a drained host",
+    "endpoint_authority": "Numerical HiGHS report; no independently proved MILP optimum or infeasibility",
+    "objective": "Active endpoint hosts first, then workload cost moved from the start",
+    "path_authority": "Independent execution check under the declared serial migration model"
+  },
+  "status": "found",
+  "target_instance": {
+    "goal": {
+      "w0": "h0",
+      "w1": "h1"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          1
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          10
+        ],
+        "headroom": [
+          1
+        ],
+        "id": "h1"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ]
+    ],
+    "name": "affinity_lock",
+    "pools": [],
+    "resources": [
+      "r0"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h0",
+      "w1": "h1"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": "replicas",
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          2
+        ],
+        "id": "w0",
+        "move_cost": 1
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": "replicas",
+        "copy_overhead": [
+          0
+        ],
+        "demand": [
+          2
+        ],
+        "id": "w1",
+        "move_cost": 1
+      }
+    ]
+  }
+}

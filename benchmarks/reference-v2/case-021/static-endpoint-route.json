@@ -1,0 +1,203 @@
+{
+  "certificate": {
+    "cost": 0,
+    "instance_sha256": "bfd2558fd630de9edc1bea18b6a0577c3bc3375e56c0beaaebe991a5bf5ca2be",
+    "kind": "path",
+    "level": "0",
+    "path": [
+      [
+        2,
+        1,
+        1,
+        2
+      ]
+    ],
+    "schema_version": 1
+  },
+  "instance": {
+    "goal": {
+      "w0": "h2",
+      "w1": "h1",
+      "w2": "h1",
+      "w3": "h2"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          6,
+          6
+        ],
+        "headroom": [
+          2,
+          0
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          6,
+          5
+        ],
+        "headroom": [
+          2,
+          0
+        ],
+        "id": "h1"
+      },
+      {
+        "capacity": [
+          7,
+          7
+        ],
+        "headroom": [
+          2,
+          1
+        ],
+        "id": "h2"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h0",
+        "h2"
+      ],
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    "name": "seed-011",
+    "pools": [
+      {
+        "capacity": [
+          13,
+          14
+        ],
+        "headroom": [
+          2,
+          1
+        ],
+        "hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "id": "shared"
+      }
+    ],
+    "resources": [
+      "cpu",
+      "memory"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h2",
+      "w1": "h1",
+      "w2": "h1",
+      "w3": "h2"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          1,
+          0
+        ],
+        "demand": [
+          4,
+          5
+        ],
+        "id": "w0",
+        "move_cost": 1
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          1,
+          2
+        ],
+        "demand": [
+          2,
+          1
+        ],
+        "id": "w1",
+        "move_cost": 3
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          1,
+          2
+        ],
+        "demand": [
+          4,
+          3
+        ],
+        "id": "w2",
+        "move_cost": 1
+      },
+      {
+        "allowed_hosts": [
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          2,
+          1
+        ],
+        "demand": [
+          2,
+          1
+        ],
+        "id": "w3",
+        "move_cost": 3
+      }
+    ]
+  },
+  "result": {
+    "certificate_kind": "path",
+    "cost": 0,
+    "elapsed_seconds": 7.967900000949157e-05,
+    "expanded": 0,
+    "level": "0",
+    "path": [
+      [
+        2,
+        1,
+        1,
+        2
+      ]
+    ],
+    "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+    "status": "found",
+    "verification": {
+      "checked_edges": 0,
+      "checked_states": 1,
+      "cost": 0,
+      "kind": "path",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    }
+  },
+  "schema_version": 1
+}

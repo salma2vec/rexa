@@ -1,0 +1,74 @@
+{
+  "goal": {
+    "w0": "h1",
+    "w1": "h0"
+  },
+  "hosts": [
+    {
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        1
+      ],
+      "id": "h0"
+    },
+    {
+      "capacity": [
+        10
+      ],
+      "headroom": [
+        1
+      ],
+      "id": "h1"
+    }
+  ],
+  "links": [
+    [
+      "h0",
+      "h1"
+    ]
+  ],
+  "name": "fragmented_swap",
+  "pools": [],
+  "resources": [
+    "r0"
+  ],
+  "schema_version": 1,
+  "start": {
+    "w0": "h0",
+    "w1": "h1"
+  },
+  "workloads": [
+    {
+      "allowed_hosts": [
+        "h0",
+        "h1"
+      ],
+      "anti_affinity": null,
+      "copy_overhead": [
+        0
+      ],
+      "demand": [
+        6
+      ],
+      "id": "w0",
+      "move_cost": 1
+    },
+    {
+      "allowed_hosts": [
+        "h0",
+        "h1"
+      ],
+      "anti_affinity": null,
+      "copy_overhead": [
+        0
+      ],
+      "demand": [
+        6
+      ],
+      "id": "w1",
+      "move_cost": 1
+    }
+  ]
+}

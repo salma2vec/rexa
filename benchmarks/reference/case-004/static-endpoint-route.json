@@ -1,0 +1,205 @@
+{
+  "certificate": {
+    "cost": 0,
+    "instance_sha256": "4c247088c7848041aa8b270385977d9df0e578afb0f3614fbbe827e19f6199b0",
+    "kind": "path",
+    "level": "0",
+    "path": [
+      [
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "schema_version": 1
+  },
+  "instance": {
+    "goal": {
+      "w0": "h0",
+      "w1": "h1",
+      "w2": "h0",
+      "w3": "h1"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          8,
+          12
+        ],
+        "headroom": [
+          1,
+          1
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          8,
+          12
+        ],
+        "headroom": [
+          1,
+          1
+        ],
+        "id": "h1"
+      },
+      {
+        "capacity": [
+          8,
+          12
+        ],
+        "headroom": [
+          1,
+          1
+        ],
+        "id": "h2"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ],
+      [
+        "h0",
+        "h2"
+      ],
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    "name": "synthetic_optical_edge",
+    "pools": [
+      {
+        "capacity": [
+          24,
+          24
+        ],
+        "headroom": [
+          0,
+          2
+        ],
+        "hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "id": "edge-memory"
+      }
+    ],
+    "resources": [
+      "compute_units",
+      "memory_units"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h0",
+      "w1": "h1",
+      "w2": "h0",
+      "w3": "h1"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": "receiver-pair",
+        "copy_overhead": [
+          0,
+          1
+        ],
+        "demand": [
+          4,
+          6
+        ],
+        "id": "w0",
+        "move_cost": 6
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": "receiver-pair",
+        "copy_overhead": [
+          0,
+          1
+        ],
+        "demand": [
+          4,
+          6
+        ],
+        "id": "w1",
+        "move_cost": 6
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          0
+        ],
+        "demand": [
+          2,
+          3
+        ],
+        "id": "w2",
+        "move_cost": 3
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1",
+          "h2"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          0
+        ],
+        "demand": [
+          2,
+          3
+        ],
+        "id": "w3",
+        "move_cost": 3
+      }
+    ]
+  },
+  "result": {
+    "certificate_kind": "path",
+    "cost": 0,
+    "elapsed_seconds": 0.00018693900074140402,
+    "expanded": 0,
+    "level": "0",
+    "path": [
+      [
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "reason": "A* found a minimum-cost route; certificate checks feasibility, not cost optimality",
+    "status": "found",
+    "verification": {
+      "checked_edges": 0,
+      "checked_states": 1,
+      "cost": 0,
+      "kind": "path",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    }
+  },
+  "schema_version": 1
+}

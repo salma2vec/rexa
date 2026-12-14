@@ -1,0 +1,117 @@
+{
+  "certificate": {
+    "instance_sha256": "d5cf4266502347e859952e60c1ec3644bbe702d784af12115e8220566d5c0d15",
+    "kind": "closed_component",
+    "level": "0",
+    "schema_version": 1,
+    "states": [
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "instance": {
+    "goal": {
+      "w0": "h1",
+      "w1": "h0"
+    },
+    "hosts": [
+      {
+        "capacity": [
+          8,
+          8
+        ],
+        "headroom": [
+          1,
+          1
+        ],
+        "id": "h0"
+      },
+      {
+        "capacity": [
+          8,
+          8
+        ],
+        "headroom": [
+          1,
+          1
+        ],
+        "id": "h1"
+      }
+    ],
+    "links": [
+      [
+        "h0",
+        "h1"
+      ]
+    ],
+    "name": "vector_lock",
+    "pools": [],
+    "resources": [
+      "cpu",
+      "memory"
+    ],
+    "schema_version": 1,
+    "start": {
+      "w0": "h0",
+      "w1": "h1"
+    },
+    "workloads": [
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          0
+        ],
+        "demand": [
+          7,
+          2
+        ],
+        "id": "w0",
+        "move_cost": 1
+      },
+      {
+        "allowed_hosts": [
+          "h0",
+          "h1"
+        ],
+        "anti_affinity": null,
+        "copy_overhead": [
+          0,
+          0
+        ],
+        "demand": [
+          2,
+          7
+        ],
+        "id": "w1",
+        "move_cost": 1
+      }
+    ]
+  },
+  "result": {
+    "certificate_kind": "closed_component",
+    "cost": null,
+    "elapsed_seconds": 0.00015522000012424542,
+    "expanded": 1,
+    "level": "0",
+    "path": [],
+    "reason": "complete reachable component excludes the goal",
+    "status": "unreachable",
+    "verification": {
+      "checked_edges": 2,
+      "checked_states": 1,
+      "cost": null,
+      "kind": "closed_component",
+      "level": "0",
+      "message": "certificate independently verified",
+      "valid": true
+    }
+  },
+  "schema_version": 1
+}
