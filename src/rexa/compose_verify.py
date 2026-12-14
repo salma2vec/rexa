@@ -1,0 +1,106 @@
+"""Independent partition and composition checks; no decomposition imports."""
+from __future__ import annotations
+
+from dataclasses import replace
+from .model import Instance, Pool, parse_level
+from .verify import verify
+
+
+def _indices(value, bound, label):
+    if (type(value) is not list or not value or
+        any(type(i) is not int or not 0 <= i < bound for i in value) or
+        value != sorted(set(value))):
+        raise ValueError(f"{label} must be sorted distinct valid indices")
+    return value
+
+
+def checked_partition(instance, entries):
+    """Rebuild every projected constraint and verify resource independence."""
+    if type(entries) is not list or not entries or len(entries) > len(instance.workloads):
+        raise ValueError("invalid factor count")
+    seen_workloads, seen_hosts, seen_pools, locals_ = set(), set(), set(), []
+    for entry in entries:
+        if type(entry) is not dict or set(entry) != {"workloads", "hosts", "pools", "instance", "certificate"}:
+            raise ValueError("invalid factor fields")
+        wi = _indices(entry["workloads"], len(instance.workloads), "workloads")
+        hi = _indices(entry["hosts"], len(instance.hosts), "hosts")
+        pi = entry["pools"]
+        if type(pi) is not list:
+            raise ValueError("pool indices must be an array")
+        if pi:
+            _indices(pi, len(instance.pools), "pools")
+        if seen_workloads.intersection(wi) or seen_hosts.intersection(hi) or seen_pools.intersection(pi):
+            raise ValueError("factors share workloads, eligible hosts or a resource pool")
+        seen_workloads.update(wi); seen_hosts.update(hi); seen_pools.update(pi)
+        eligible = set(h for w in wi for h in instance.workloads[w].allowed_hosts)
+        if set(hi) != eligible:
+            raise ValueError("factor hosts differ from the eligible-host union")
+        required_pools = {p for p, pool in enumerate(instance.pools) if set(pool.hosts).intersection(hi)}
+        if set(pi) != required_pools:
+            raise ValueError("a resource pool has been omitted or invented")
+        local = Instance.from_dict(entry["instance"])
+        mapping = {h: i for i, h in enumerate(hi)}
+        expected = Instance(local.name, instance.resources,
+            tuple(instance.hosts[h] for h in hi),
+            tuple(replace(instance.workloads[w],
+                allowed_hosts=tuple(mapping[h] for h in instance.workloads[w].allowed_hosts)) for w in wi),
+            tuple(Pool(instance.pools[p].id,
+                tuple(mapping[h] for h in instance.pools[p].hosts if h in mapping),
+                instance.pools[p].capacity, instance.pools[p].headroom) for p in pi),
+            tuple((mapping[a], mapping[b]) for a, b in instance.links if a in mapping and b in mapping),
+            tuple(mapping[instance.start[w]] for w in wi),
+            tuple(mapping[instance.goal[w]] for w in wi))
+        if local.fingerprint() != expected.fingerprint():
+            raise ValueError("local instance does not equal its declared projection")
+        locals_.append(local)
+    if seen_workloads != set(range(len(instance.workloads))):
+        raise ValueError("partition omits a workload")
+    return locals_
+
+
+def verify_composition(instance, certificate, *, max_states=200000):
+    """Verify local proofs under one aggregate state-entry budget."""
+    try:
+        if type(max_states) is not int or max_states <= 0:
+            raise ValueError("max_states must be a positive integer")
+        instance = replace(instance)
+        Instance.from_dict(instance.to_dict())
+        if (type(certificate) is not dict or set(certificate) !=
+            {"schema_version", "kind", "instance_sha256", "level", "factors"}):
+            raise ValueError("invalid composition fields")
+        if type(certificate["schema_version"]) is not int or certificate["schema_version"] != 1:
+            raise ValueError("unsupported composition schema")
+        if certificate["instance_sha256"] != instance.fingerprint():
+            raise ValueError("composition instance fingerprint differs")
+        kind = certificate["kind"]
+        if kind not in ("factored_path", "factored_obstruction"):
+            raise ValueError("unsupported composition kind")
+        level = parse_level(certificate["level"])
+        locals_ = checked_partition(instance, certificate["factors"])
+        count, costs, obstructions = 0, 0, 0
+        for local, entry in zip(locals_, certificate["factors"]):
+            proof = entry["certificate"]
+            if proof is None and kind == "factored_obstruction":
+                continue
+            if type(proof) is not dict:
+                raise ValueError("missing local proof")
+            fields = ("path", "states", "lower_component")
+            if any(type(proof[key]) is not list for key in fields if key in proof):
+                raise ValueError("malformed local state array")
+            count += sum(len(proof[key]) for key in fields if key in proof)
+            if count > max_states:
+                raise ValueError("aggregate proof exceeds max_states")
+            expected = "path" if kind == "factored_path" else "closed_component"
+            if proof.get("kind") != expected or parse_level(proof.get("level")) != level:
+                raise ValueError("local proof kind or level differs")
+            report = verify(local, proof, max_states=max_states)
+            if not report.valid:
+                raise ValueError("local proof rejected: " + report.message)
+            costs += report.cost or 0
+            obstructions += expected == "closed_component"
+        if kind == "factored_obstruction" and not obstructions:
+            raise ValueError("no local obstruction was supplied")
+        return {"valid": True, "kind": kind, "level": str(level),
+                "checked_states": count, "cost": costs if kind == "factored_path" else None}
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, OverflowError) as error:
+        return {"valid": False, "message": str(error)}
