@@ -1,7 +1,8 @@
 from dataclasses import replace
 from rexa.factor import factorize, factor_report
 from rexa.model import Host, Workload, Instance, Pool
-from rexa.compose import factored_plan, factored_headroom
+from rexa.compose import factored_plan, factored_headroom, factored_optimum
+from rexa.exact import exact_reachable_optimum
 from rexa.compose_verify import verify_composition
 from copy import deepcopy
 
@@ -83,3 +84,25 @@ def test_one_rigid_factor_blocks_every_headroom_level():
     assert result["status"] == "unreachable" and result["level"] is None
     assert verify_composition(instance, result["certificate"])["valid"]
     assert factored_headroom(swaps(3), max_states=1)["status"] == "unknown"
+
+
+def test_factored_optimum_matches_flat_oracle_and_is_independently_verified():
+    for n in (1, 2, 3):
+        instance = swaps(n)
+        result = factored_optimum(instance, 2)
+        assert result["objective"] == exact_reachable_optimum(instance, 2)["objective"] == [n, n]
+        assert result["enumerated_states"] == 4*n
+        target = Instance.from_dict(result["instance"])
+        assert verify_composition(target, result["certificate"])["valid"]
+        bad = deepcopy(result["certificate"]); bad["objective"][0] -= 1
+        assert not verify_composition(target, bad)["valid"]
+
+
+def test_factored_drain_infeasibility_and_query_binding():
+    instance = swaps(2)
+    result = factored_optimum(instance, 0, drained_hosts=(0,))
+    assert result["status"] == "infeasible"
+    assert verify_composition(instance, result["certificate"])["valid"]
+    bad = deepcopy(result["certificate"]); bad["drained_hosts"] = [2]
+    assert not verify_composition(instance, bad)["valid"]
+    assert factored_optimum(instance, 2, max_states=4)["status"] == "unknown"

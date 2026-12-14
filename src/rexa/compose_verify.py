@@ -65,8 +65,15 @@ def verify_composition(instance, certificate, *, max_states=200000):
             raise ValueError("max_states must be a positive integer")
         instance = replace(instance)
         Instance.from_dict(instance.to_dict())
-        if (type(certificate) is not dict or set(certificate) !=
-            {"schema_version", "kind", "instance_sha256", "level", "factors"}):
+        if type(certificate) is not dict:
+            raise ValueError("composition must be an object")
+        kind = certificate.get("kind")
+        fields = {"schema_version", "kind", "instance_sha256", "level", "factors"}
+        if kind in ("factored_optimum", "factored_infeasible"):
+            fields.add("drained_hosts")
+        if kind == "factored_optimum":
+            fields.add("objective")
+        if set(certificate) != fields:
             raise ValueError("invalid composition fields")
         if type(certificate["schema_version"]) is not int or certificate["schema_version"] != 1:
             raise ValueError("unsupported composition schema")
@@ -75,7 +82,9 @@ def verify_composition(instance, certificate, *, max_states=200000):
         kind = certificate["kind"]
         expected_kind = {"factored_path": "path", "factored_obstruction": "closed_component",
                          "factored_minimum": "minimum_headroom",
-                         "factored_headroom_obstruction": "headroom_unreachable"}
+                         "factored_headroom_obstruction": "headroom_unreachable",
+                         "factored_optimum": "reachable_optimum",
+                         "factored_infeasible": "reachable_infeasible"}
         if kind not in expected_kind:
             raise ValueError("unsupported composition kind")
         infinite = kind == "factored_headroom_obstruction"
@@ -83,10 +92,14 @@ def verify_composition(instance, certificate, *, max_states=200000):
             raise ValueError("headroom obstruction cannot claim a finite threshold")
         level = None if infinite else parse_level(certificate["level"])
         locals_ = checked_partition(instance, certificate["factors"])
+        drains = certificate.get("drained_hosts", [])
+        if type(drains) is not list or (drains and _indices(drains, len(instance.hosts), "drained_hosts") != drains):
+            raise ValueError("invalid drained host list")
         count, costs, obstructions, thresholds = 0, 0, 0, []
+        objectives = [0, 0]
         for local, entry in zip(locals_, certificate["factors"]):
             proof = entry["certificate"]
-            if proof is None and kind in ("factored_obstruction", "factored_headroom_obstruction"):
+            if proof is None and kind in ("factored_obstruction", "factored_headroom_obstruction", "factored_infeasible"):
                 continue
             if type(proof) is not dict:
                 raise ValueError("missing local proof")
@@ -108,12 +121,22 @@ def verify_composition(instance, certificate, *, max_states=200000):
             report = verify(local, proof, max_states=max_states)
             if not report.valid:
                 raise ValueError("local proof rejected: " + report.message)
+            if kind in ("factored_optimum", "factored_infeasible"):
+                projected = [i for i, h in enumerate(entry["hosts"]) if h in drains]
+                if proof["drained_hosts"] != projected:
+                    raise ValueError("local drain constraint differs from the global query")
+            if kind == "factored_optimum":
+                objectives = [a + b for a, b in zip(objectives, proof["objective"])]
             costs += report.cost or 0
-            obstructions += expected in ("closed_component", "headroom_unreachable")
-        if kind in ("factored_obstruction", "factored_headroom_obstruction") and not obstructions:
+            obstructions += expected in ("closed_component", "headroom_unreachable", "reachable_infeasible")
+        if kind in ("factored_obstruction", "factored_headroom_obstruction", "factored_infeasible") and not obstructions:
             raise ValueError("no local obstruction was supplied")
         if kind == "factored_minimum" and max(thresholds) != level:
             raise ValueError("global threshold differs from the maximum verified local minimum")
+        if kind == "factored_optimum":
+            claimed = certificate["objective"]
+            if (type(claimed) is not list or any(type(v) is not int for v in claimed) or claimed != objectives):
+                raise ValueError("global objective differs from the sum of verified local objectives")
         return {"valid": True, "kind": kind, "level": None if level is None else str(level),
                 "checked_states": count, "cost": None if obstructions else costs}
     except (ValueError, TypeError, KeyError, IndexError, AttributeError, OverflowError) as error:

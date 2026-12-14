@@ -4,6 +4,7 @@ import time
 from .factor import factorize
 from .model import parse_level
 from .search import plan, minimum_headroom, _budget
+from .exact import exact_reachable_optimum
 
 
 def lift_paths(instance, factors, paths):
@@ -77,3 +78,44 @@ def factored_headroom(instance, *, max_states=100000, timeout_seconds=30):
     return {"status": "found" if route else "unreachable", "level": level,
             "certificate": certificate, "path": [list(s) for s in route],
             "factor_count": len(factors), "scope": "exact minimum of one shared scalar headroom family"}
+
+
+def factored_optimum(instance, level=0, *, drained_hosts=(), max_states=100000, timeout_seconds=30):
+    """Combine additive endpoint objectives over independent resource factors."""
+    level = parse_level(level)
+    drains = tuple(drained_hosts)
+    if len(set(drains)) != len(drains) or any(type(h) is not int or not 0 <= h < len(instance.hosts) for h in drains):
+        raise ValueError("drained_hosts must contain distinct valid host indices")
+    _, deadline = _budget(max_states, timeout_seconds)
+    factors = factorize(instance)
+    entries = [{**f.to_dict(), "certificate": None} for f in factors]
+    results, remaining = [], max_states
+    for factor, entry in zip(factors, entries):
+        seconds = deadline - time.perf_counter()
+        if remaining <= 0 or seconds <= 0:
+            return {"status": "unknown", "certificate": None, "reason": "aggregate search budget reached"}
+        local_drains = tuple(i for i, h in enumerate(factor.hosts) if h in drains)
+        result = exact_reachable_optimum(factor.instance, level, drained_hosts=local_drains,
+                                        max_states=remaining, timeout_seconds=seconds)
+        remaining -= len(result["states"])
+        if result["status"] == "unknown":
+            return {"status": "unknown", "certificate": None, "reason": "local component is incomplete"}
+        if result["status"] == "infeasible":
+            entry["certificate"] = result["artifact"]["certificate"]
+            cert = {"schema_version": 1, "kind": "factored_infeasible",
+                    "instance_sha256": instance.fingerprint(), "level": str(level),
+                    "factors": entries, "drained_hosts": sorted(drains)}
+            return {"status": "infeasible", "certificate": cert, "instance": instance.to_dict()}
+        results.append(result)
+    route = lift_paths(instance, factors, [r["path"] for r in results])
+    target_instance = instance.with_goal(route[-1])
+    for entry, result in zip(entries, results):
+        entry["instance"] = result["artifact"]["instance"]
+        entry["certificate"] = result["artifact"]["certificate"]
+    objective = [sum(r["objective"][i] for r in results) for i in range(2)]
+    cert = {"schema_version": 1, "kind": "factored_optimum", "instance_sha256": target_instance.fingerprint(),
+            "level": str(level), "factors": entries, "objective": objective, "drained_hosts": sorted(drains)}
+    return {"status": "optimal", "certificate": cert, "instance": target_instance.to_dict(),
+            "objective": objective, "path": [list(s) for s in route],
+            "factor_count": len(factors), "enumerated_states": sum(len(r["states"]) for r in results),
+            "scope": "exact reachable endpoint optimum; serial route cost is not optimized"}
