@@ -21,7 +21,7 @@ The engineering focus is the composition: a small shared input schema, independe
 
 ### Complete-component tradeoff
 
-Once the complete reachable component has been enumerated, the exact endpoint objective can also be minimized directly over that finite set, after applying endpoint drain constraints. This avoids repeatedly solving the MILP and revisiting the same component. The current feedback loop is a research interface for independently checked exclusions; it has no demonstrated runtime advantage over direct component minimization.
+The direct endpoint optimizer now minimizes over a complete reachable component after applying drain constraints. A separate checker validates closure, the objective lower bound and a reachable witness. The original MILP feedback loop remains a research interface for checked exclusions; it has no demonstrated runtime advantage over direct component minimization.
 
 An arbitrary closed-set certificate may contain unreachable states, so minimizing over that superset alone would not establish a reachable optimum. The direct baseline needs the actual reachable component or additional reachability witnesses. Any future speedup claim should compare both approaches on matched instances, including enumeration, solver, and verification costs.
 
@@ -37,7 +37,7 @@ These are correctness experiments for the declared synthetic model. Search limit
 
 Explicit closed sets can be exponentially large. The immediate research problem is to replace enumeration with smaller evidence while preserving independently checkable closure. Candidates include decision diagrams, resource-separator decompositions, local invariants, and certified symmetry quotients.
 
-Each proposal needs a sound lifting/composition rule. Equal demand vectors alone do not justify merging labeled bundles with different goals, costs, eligibility, or affinity. A compressed component must still account for every legal boundary successor. Compare certificate bytes and verification work as well as search time; moving the exponential work into the checker is not a scalability result. These representations are not implemented.
+The conservative resource-incidence decomposition is now implemented with an independent composition checker and a retained nine-case panel; see [the contract](composition.md). Shared pools merge factors. Separator abstractions, decision diagrams and symmetry quotients remain proposed work. Equal demand vectors alone do not justify merging labeled bundles with different goals, costs, eligibility, or affinity. Compare proof size and verification work as well as search time.
 
 ### 2. Separate headroom from route cost
 

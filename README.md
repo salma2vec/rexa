@@ -20,7 +20,20 @@ python -m pytest -q
 
 In the swap example, two workloads each need six units on ten-unit hosts. Neither can move first. Rexa certifies an exact threshold of **2/3**, where each host gains three units per level: two extra units per host make the swap possible.
 
-The [interactive example](examples/preview.html) shows placement components merging as capacity increases, plus before / copy / after loads for each move. [Experiments](benchmarks/README.md) retain fixed counterexamples, consecutive random seeds and an explicit budget-limit control.
+The [interactive example](examples/preview.html) shows placement components merging as capacity increases, plus before / copy / after loads for each move.
+
+## Checked decomposition
+
+Independent resource groups can be solved separately. The checker verifies the partition, every local proof and the composed threshold or endpoint objective. In the retained 12-group synthetic case, the optimizer enumerates **48 local states** against **16,777,216 global candidate placements**. A shared-pool control prevents decomposition and remains unresolved under the same budget.
+
+```bash
+rexa compose headroom examples/rational_swap.json --output composed.json --html factors.html
+rexa verify composed.json
+rexa compose optimize examples/consolidation_open.json --output optimum.json
+python -m rexa.composition_benchmark --output local-runs/composition
+```
+
+[Composition contract + evidence](docs/composition.md) / [all original experiments](benchmarks/README.md).
 
 Scope: bounded exact research software for serial migrations. Components and proofs can grow exponentially; the checker validates the stated model. HiGHS optimality reports remain numerical. All shipped workloads are synthetic.
 

@@ -28,6 +28,9 @@ jobs:
           rexa verify local-runs/proof.json --expected-instance examples/rational_swap.json
           rexa topology examples/rational_swap.json --certificate local-runs/proof.json --html local-runs/explorer.html --output local-runs/topology.json
           rexa bench --examples examples --output local-runs/ci-benchmark --seeds 2 --max-states 5000 --timeout 10
+          python -m rexa.composition_benchmark --output local-runs/composition
+          rexa compose headroom examples/rational_swap.json --output local-runs/composed.json --html local-runs/factors.html
+          rexa verify local-runs/composed.json --expected-instance examples/rational_swap.json
       - name: Build and exercise installed wheel outside checkout
         run: |
           python -m build
@@ -36,6 +39,8 @@ jobs:
           cd "$rexa_wheel_test"
           python -m rexa headroom "$GITHUB_WORKSPACE/examples/rational_swap.json" --output wheel-proof.json
           rexa verify wheel-proof.json --expected-instance "$GITHUB_WORKSPACE/examples/rational_swap.json"
+          rexa compose optimize "$GITHUB_WORKSPACE/examples/consolidation_open.json" --output wheel-optimum.json
+          rexa verify wheel-optimum.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
